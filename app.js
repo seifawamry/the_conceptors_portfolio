@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "TCFAH_PORTFOLIO_DATA_V3";
+  var STORAGE_KEY = "TCFAH_PORTFOLIO_DATA_V4";
 
   var FALLBACK_SYSTEMS = [
     "Immunity & Antiviral",
@@ -1127,7 +1127,7 @@
         '</div>' +
         '<div class="address-box">' +
           '<img src="' + escapeHtml(safeImageSrc(co.logo)) + '" alt="TCFAH" style="height:44px;background:#fff;padding:5px 10px;border-radius:8px;margin-bottom:10px;" />' +
-          '<strong>🇦🇪 UAE &amp; GCC Regional Office</strong>' +
+          '<strong>🇦🇪 UAE Office (Dubai)</strong>' +
           '<div>' + escapeHtml(co.dubaiAddress) + '</div>' +
           '<strong>🇫🇷 European Headquarters (Est. 2011)</strong>' +
           '<div>' + escapeHtml(co.parisAddress) + '</div>' +
@@ -1136,7 +1136,7 @@
         '</div>' +
       '</section>' +
 
-      '<div class="section-header-bar"><div><h2>What We Deliver to GCC Veterinary Practices</h2></div></div>' +
+      '<div class="section-header-bar"><div><h2>What We Deliver to UAE Veterinary Practices</h2></div></div>' +
       '<div class="about-grid-4">' + servicesHtml + '</div>' +
 
       '<section class="card-surface p-24 mb-16" style="margin-bottom:24px;">' +

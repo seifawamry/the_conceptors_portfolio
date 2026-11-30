@@ -8,7 +8,7 @@ window.TCFAH_DEFAULT_DATA = {
     name: "The Conceptors for Animal Health",
     shortName: "TCFAH",
     legalName: "The Conceptors for Animals & Birds Feed Trad. Co.",
-    tagline: "Dedicated to Animal Well-Being · Veterinary Innovation Across UAE & GCC",
+    tagline: "Dedicated to Animal Well-Being · Veterinary Innovation Across the UAE",
     foundedDubai: 2020,
     parentCompany: "The Conceptors SAS (Paris, France — est. 2011)",
     parisAddress: "7, Rue de Castellane, Paris 75008, France",
@@ -18,12 +18,12 @@ window.TCFAH_DEFAULT_DATA = {
     linkedin: "https://www.linkedin.com/company/the-conceptors-for-animal-health/",
     logo: "assets/brand/tcfa-logo.png",
     mission:
-      "Bridging global veterinary biotechnology and evidence-based clinical nutrition with GCC veterinarians—empowering clinics with multimodal, safe, and high-compliance therapeutics across companion animals and hunting falcons.",
+      "Bridging global veterinary biotechnology and evidence-based clinical nutrition with UAE veterinarians—empowering clinics with multimodal, safe, and high-compliance therapeutics across companion animals and hunting falcons.",
     stats: [
       { value: "400+", label: "UAE Veterinary Clinics Served", detail: "79.9% active business via clinics & hospitals" },
       { value: "25", label: "Clinical Formulations", detail: "19 Binder Core SKUs + 6 Extended Specialty SKUs" },
       { value: "3", label: "Global Scientific Partners", detail: "Catalysis (ES), B.A.R.D (CZ), Vitasigna (TR)" },
-      { value: "7", label: "GCC & Regional Markets", detail: "UAE, Saudi Arabia, Kuwait, Qatar, Oman, Bahrain & Iraq" }
+      { value: "UAE", label: "Dedicated UAE Coverage", detail: "Dubai, Abu Dhabi, Al Ain, Sharjah & Northern Emirates" }
     ],
     uaeFootprint: {
       summary: "243 core veterinary clinics (708 customer accounts, 79.9% of business) and 61 veterinary pharmacies/warehouses (84 accounts, 20.1% of business) across all seven Emirates, totaling 400+ partner clinics.",
@@ -38,7 +38,7 @@ window.TCFAH_DEFAULT_DATA = {
       {
         title: "In-Licensing & MOHAP Regulatory Affairs",
         icon: "shield",
-        desc: "Rapid regulatory registration, veterinary feed/supplement compliance, and quality gatekeeping across UAE (MOHAP / MOCCAE) and GCC authorities."
+        desc: "Rapid regulatory registration, veterinary feed/supplement compliance, and quality gatekeeping across UAE regulatory authorities (MOHAP / MOCCAE)."
       },
       {
         title: "Strategic Veterinary Commercialization",
@@ -51,7 +51,7 @@ window.TCFAH_DEFAULT_DATA = {
         desc: "Science-first face-to-face vet detailing, iPad e-detailing aids, KOL roundtables, seminars in Dubai & Abu Dhabi, and peer-reviewed evidence sharing."
       },
       {
-        title: "Temperature-Controlled GCC Distribution",
+        title: "Temperature-Controlled UAE Distribution",
         icon: "truck",
         desc: "Climate-controlled DIP 1 Dubai warehousing (<25 °C storage) serving 400+ UAE veterinary clinics, hospitals, and specialist vet pharmacies."
       }
@@ -131,7 +131,7 @@ window.TCFAH_DEFAULT_DATA = {
       mechanisms: [
         "Virulys 50:1 Arginine Safety Buffer: High L-Lysine (500 mg/2 ml) plus 10 mg L-Arginine protects the obligate-carnivore feline urea cycle against hyperammonemia while Pelargonium clears airways.",
         "Diasolve Antibiotic-Safe BIND·CALM·HEAL: Combines Kaolin/Pectin/Psyllium binders with Boswellia 5-LOX antispasmodic relief and 4,000 mg/L mucosal Zinc—100% effective alongside oral antibiotics.",
-        "UAE Heat-Shielded Delivery: 15 ml & 30 ml calibrated oral syringes and air-tight 50 g aluminum barrier tubes prevent oil rancidity in hot GCC climates."
+        "UAE Heat-Shielded Delivery: 15 ml & 30 ml calibrated oral syringes and air-tight 50 g aluminum barrier tubes prevent oil rancidity in hot UAE climates."
       ],
       evidenceCallout: "Palatability Engineering: Neutral, non-lingering flavor profile with zero artificial aromas, zero pork derivatives, and ultra-low 1.89% fat in Diasolve."
     }
@@ -171,7 +171,7 @@ window.TCFAH_DEFAULT_DATA = {
       notes: "Proven in Dr. Fahi Asgari's community cat case (10–14 day recovery). Follow clearance with OptiDerma paste (Biotin + Hyaluronic Acid + Omega-3) for rapid hair regrowth."
     },
     {
-      id: "hepatic-cardiac",
+      id: "hepatic-detox",
       title: "Hepatic Disease, Lipidosis & Detoxification",
       species: "Dogs & Cats",
       clinicalGoal: "Hepatocyte stabilization (Silymarin), triglyceride clearance (L-Carnitine), and Glutathione (GSH) restoration.",
@@ -986,7 +986,7 @@ window.TCFAH_DEFAULT_DATA = {
       url: "https://vetsconcept.com/products/dermasin-oil/",
       slogan: "Soothing Relief, Lasting Protection.",
       marketingMessage:
-        "Steroid-free biological lipid-restoring oil combining Pythium oligandrum with cold-pressed Olive Oil (Olea europaea), Eucalyptus Oil, and Vitamin E. Halts secondary yeast/fungal flare-ups in eczema and GCC hot-climate dry atopic skin while repairing transepidermal water loss (TEWL) without skin thinning.",
+        "Steroid-free biological lipid-restoring oil combining Pythium oligandrum with cold-pressed Olive Oil (Olea europaea), Eucalyptus Oil, and Vitamin E. Halts secondary yeast/fungal flare-ups in eczema and UAE hot-climate dry atopic skin while repairing transepidermal water loss (TEWL) without skin thinning.",
       repHook:
         "Steroid creams thin fragile feline/canine skin and trigger rebound flares. Dermasin Oil calms eczema and allergic patches naturally, locks in moisture in air-conditioned/desert climates, and prevents secondary Malassezia colonization.",
       scientificTwist:
@@ -1001,7 +1001,7 @@ window.TCFAH_DEFAULT_DATA = {
       analyticalConstituents: "100 ml topical suspension oil (shake well before use).",
       indications: [
         "Canine & feline atopic dermatitis, chronic eczema, and dry/chapped hyperkeratotic patches",
-        "Allergic contact dermatitis, hot-spot recovery, and seasonal dry-climate flaking (GCC AC/heat stress)",
+        "Allergic contact dermatitis, hot-spot recovery, and seasonal dry-climate flaking (UAE AC/heat stress)",
         "Follow-up hydration companion to Ecosin® baths once scaling clears"
       ],
       mechanismOfAction: [
@@ -1248,8 +1248,8 @@ window.TCFAH_DEFAULT_DATA = {
       portfolioScope: "binder",
       sku: "VS12",
       barcode: "8683574118283",
-      category: "Hepatoprotective · Cardiac · Glutathione Recovery Paste",
-      systems: ["Hepatic & Detox", "Cardiology", "Metabolic, Obesity & Diabetes"],
+      category: "Hepatoprotective · Glutathione & Biliary Recovery Paste",
+      systems: ["Hepatic & Detox", "Metabolic, Obesity & Diabetes"],
       species: ["Dogs", "Cats"],
       form: "Calibrated 30 ml Oral Syringe",
       packaging: "30 ml calibrated oral syringe (Carton barcode: 18683574118112)",
@@ -1259,18 +1259,18 @@ window.TCFAH_DEFAULT_DATA = {
       storage: "Store in original packaging in a dry place below 25 °C.",
       image: "assets/products/phytoaid.png",
       url: "https://vetsconcept.com/",
-      slogan: "Beyond Hard-to-Pill Tablets: Complete 4-in-1 Hepato-Cardiac & Glutathione Recovery Paste.",
+      slogan: "Beyond Hard-to-Pill Tablets: Complete 4-in-1 Hepatoprotective & Glutathione Recovery Paste.",
       marketingMessage:
-        "Complete 4-in-1 Hepato-Cardiac & Glutathione recovery syringe replacing bitter, hard-to-pill tablets in nauseous liver patients. Every 2 ml dose delivers 100 mg standardized Milk Thistle (Silymarin), 40 mg Artichoke for bile flow, 20 mg Turmeric, 100 mg L-Carnitine to clear hepatic fat, 50 mg Taurine, 10 mg L-Cysteine (direct intracellular Glutathione precursor), 40 IU Vitamin E, and 20 mcg Vitamin B12.",
+        "Complete 4-in-1 Hepatoprotective & Glutathione recovery syringe replacing bitter, hard-to-pill tablets in nauseous liver patients. Every 2 ml dose delivers 100 mg standardized Milk Thistle (Silymarin), 40 mg Artichoke for bile flow, 20 mg Turmeric, 100 mg L-Carnitine to clear hepatic fat, 50 mg Taurine, 10 mg L-Cysteine (direct intracellular Glutathione precursor), 40 IU Vitamin E, and 20 mcg Vitamin B12.",
       repHook:
         "Anorexic liver patients vomit or spit out enteric tablets that must be given whole on an empty stomach. One smooth 2 ml dose of PhytoAid delivers Silymarin + Artichoke + L-Carnitine + Taurine + L-Cysteine + B12 in one calibrated syringe!",
       scientificTwist:
-        "Unites the 4 essential hepatic recovery pillars in a single paste: (1) Silymarin + Artichoke hepatocyte regeneration & choleresis, (2) L-Carnitine 50,000 mg/L hepatic beta-oxidation fat clearance, (3) L-Cysteine + Zn + Vit E intracellular GSH synthesis, and (4) Taurine + B12 bile conjugation & cardiac protection.",
+        "Unites the 4 essential hepatic recovery pillars in a single paste: (1) Silymarin + Artichoke hepatocyte regeneration & choleresis, (2) L-Carnitine 50,000 mg/L hepatic beta-oxidation fat clearance, (3) L-Cysteine + Zn + Vit E intracellular GSH synthesis, and (4) Taurine + B12 bile-acid conjugation & metabolic recovery.",
       mainIngredientsSummary: "Milk Thistle (50 g/L), Artichoke (20 g/L), L-Carnitine (50 g/L), Taurine (25 g/L), L-Cysteine, Turmeric, Nigella, B12.",
       fullComposition: [
         { name: "Milk Thistle (Silybum marianum, 80% silymarin)", role: "Stabilizes hepatocyte membranes, blocks toxins & stimulates protein synthesis", concentration: "50,000 mg/L · 1,500 mg/pack · 100 mg / 2 ml" },
         { name: "L-Carnitine (3a910)", role: "Clears hepatic triglyceride accumulation via mitochondrial beta-oxidation", concentration: "50,000 mg/L · 1,500 mg/pack · 100 mg / 2 ml" },
-        { name: "Taurine (3a370)", role: "Obligate bile-acid conjugation, myocardial contractility & antioxidation", concentration: "25,000 mg/L · 750 mg/pack · 50 mg / 2 ml" },
+        { name: "Taurine (3a370)", role: "Obligate bile-acid conjugation, hepatocyte osmoregulation & antioxidation", concentration: "25,000 mg/L · 750 mg/pack · 50 mg / 2 ml" },
         { name: "Artichoke Extract (Cynara scolymus)", role: "Potent choleretic promoting healthy bile flow & lowering cholesterol", concentration: "20,000 mg/L · 600 mg/pack · 40 mg / 2 ml" },
         { name: "Turmeric (Curcuma longa) + Nigella sativa + Cinnamon", role: "Suppresses hepatic NF-κB inflammation & stellate-cell fibrosis", concentration: "Turmeric 10,000 mg/L (20 mg / 2 ml)" },
         { name: "L-Cysteine (2b920) + Zinc Oxide (3b603)", role: "Rate-limiting amino precursor to regenerate intracellular Glutathione (GSH)", concentration: "L-Cys 5,000 mg/L (10 mg / 2 ml) · Zn 500 mg/L" },
@@ -1280,7 +1280,7 @@ window.TCFAH_DEFAULT_DATA = {
       indications: [
         "Canine acute/chronic hepatitis, elevated ALT/ALP/GGT, cholestasis, and drug-induced hepatotoxicity (phenobarbital/steroids/chemo)",
         "Hepatic steatosis / lipidosis support, copper/toxin recovery & intracellular Glutathione depletion",
-        "Concurrent hepato-cardiac syndromes benefiting from 50,000 mg/L L-Carnitine + 25,000 mg/L Taurine",
+        "Biliary sludging and cholestasis benefiting from Artichoke choleresis & Taurine bile-acid conjugation",
         "Anorexic liver patients failing oral tablet compliance"
       ],
       mechanismOfAction: [
@@ -1544,7 +1544,7 @@ window.TCFAH_DEFAULT_DATA = {
       ],
       analyticalConstituents: "Crude Fat 49.61% · Crude Protein 6.20% · Crude Fibre 5.02% · Crude Ash 2.89% · Moisture 0.93%.",
       indications: [
-        "Atopic dermatitis, allergic pruritus, miliary dermatitis, and dry flaky GCC climate skin",
+        "Atopic dermatitis, allergic pruritus, miliary dermatitis, and dry flaky UAE climate skin",
         "Alopecia & coat-regrowth recovery following ringworm (Ecosin®), pyoderma, or parasitic mange",
         "Excessive seasonal shedding, dull brittle fur, and Zinc- or Biotin-responsive dermatoses",
         "Owners refusing liquid fish-oil pumps or capsule puncturing"
