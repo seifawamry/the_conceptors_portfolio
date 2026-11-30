@@ -631,6 +631,41 @@ button, input, select, textarea { font: inherit; }
 }
 .card-title:hover { color: var(--emerald); }
 
+.brand-wordmark-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  vertical-align: middle;
+}
+
+.brand-wordmark-img {
+  display: inline-block;
+  width: auto !important;
+  max-width: 100%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-wordmark-card .brand-wordmark-img {
+  height: 24px !important;
+}
+
+.brand-wordmark-binder .brand-wordmark-img {
+  height: 21px !important;
+}
+
+.brand-wordmark-modal .brand-wordmark-img {
+  height: 32px !important;
+}
+
+.brand-wordmark-size {
+  font-size: 0.76em;
+  font-weight: 700;
+  color: var(--slate-500);
+  letter-spacing: 0;
+}
+
 .card-category {
   font-size: 0.76rem;
   font-weight: 600;
@@ -805,14 +840,14 @@ button, input, select, textarea { font: inherit; }
   box-shadow: var(--shadow-md);
 }
 
-.binder-mini-card img {
+.binder-mini-card > img {
   width: 110px;
   height: 110px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
-.binder-mini-card.vertical img {
+.binder-mini-card.vertical > img {
   width: 145px;
   height: 110px;
 }
@@ -1951,9 +1986,17 @@ button, input, select, textarea { font: inherit; }
     align-items: center;
   }
 
-  .binder-mini-card img {
+  .binder-mini-card > img {
     width: 130px;
     height: 110px;
+  }
+
+  .binder-mini-card .brand-wordmark-wrap {
+    justify-content: center;
+  }
+
+  .brand-wordmark-modal .brand-wordmark-img {
+    height: 26px !important;
   }
 
   /* Responsive stacked card view for Rx Dosing & Monograph Composition tables */

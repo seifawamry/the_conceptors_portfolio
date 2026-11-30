@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "TCFAH_PORTFOLIO_DATA_V2";
+  var STORAGE_KEY = "TCFAH_PORTFOLIO_DATA_V3";
 
   var FALLBACK_SYSTEMS = [
     "Immunity & Antiviral",
@@ -547,6 +547,23 @@
     return haystack.indexOf(q) !== -1;
   }
 
+  function renderProductTitleHtml(product, variant) {
+    var v = variant || "card";
+    if (product && product.nameLogo) {
+      var sizeMatch = String(product.name || "").match(/\(([^)]+)\)\s*$/);
+      var sizeHtml = sizeMatch
+        ? '<span class="brand-wordmark-size">(' + escapeHtml(sizeMatch[1]) + ')</span>'
+        : "";
+      return (
+        '<span class="brand-wordmark-wrap brand-wordmark-' + escapeHtml(v) + '">' +
+          '<img src="' + escapeHtml(safeImageSrc(product.nameLogo)) + '" alt="' + escapeHtml(product.name) + '" class="brand-wordmark-img" loading="lazy" />' +
+          sizeHtml +
+        '</span>'
+      );
+    }
+    return escapeHtml(product ? product.name : "");
+  }
+
   function renderProductGrid() {
     var grid = byId("product-grid");
     var counter = byId("results-counter");
@@ -593,7 +610,7 @@
           '</div>' +
           '<div class="card-body">' +
             '<div class="species-row">' + speciesHtml + '</div>' +
-            '<h3 class="card-title" onclick="openProductModal(\'' + pid + '\')">' + escapeHtml(p.name) + '</h3>' +
+            '<h3 class="card-title" onclick="openProductModal(\'' + pid + '\')">' + renderProductTitleHtml(p, "card") + '</h3>' +
             '<div class="card-category">' + escapeHtml(p.category) + (p.sku ? " · SKU " + escapeHtml(p.sku) : "") + '</div>' +
             '<div class="card-slogan">“' + escapeHtml(p.slogan) + '”</div>' +
             '<p class="card-marketing-snippet">' + escapeHtml(p.marketingMessage) + '</p>' +
@@ -638,7 +655,7 @@
       '<div class="binder-mini-card' + (vertical ? ' vertical' : '') + '" onclick="openProductModal(\'' + pid + '\')" role="button" tabindex="0">' +
         '<img src="' + escapeHtml(safeImageSrc(p.image)) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.src=\'assets/brand/tcfa-logo.png\'" />' +
         '<div class="binder-mini-info">' +
-          '<h4>' + escapeHtml(p.name) + '</h4>' +
+          '<h4>' + renderProductTitleHtml(p, "binder") + '</h4>' +
           '<div class="binder-mini-slogan">' + escapeHtml(p.slogan) + '</div>' +
           '<div class="binder-mini-meta">' +
             '<div><strong>Main Ingredients:</strong> ' + escapeHtml(p.mainIngredientsSummary) + '</div>' +
@@ -1235,7 +1252,7 @@
             '<span class="partner-badge partner-' + escapeHtml(p.brandKey) + '">' + escapeHtml(p.brand) + '</span>' +
             (p.binderPage ? '<span class="scope-badge binder">2027 Binder · Page ' + escapeHtml(p.binderPage) + '</span>' : '<span class="scope-badge">Extended Specialty Line</span>') +
           '</div>' +
-          '<h2 style="margin:4px 0 6px;color:#0C2340;font-size:1.65rem;">' + escapeHtml(p.name) + '</h2>' +
+          '<h2 style="margin:4px 0 6px;color:#0C2340;font-size:1.65rem;">' + renderProductTitleHtml(p, "modal") + '</h2>' +
           '<div class="card-slogan" style="font-size:0.95rem;">“' + escapeHtml(p.slogan) + '”</div>' +
 
           '<div class="mono-section">' +
@@ -1570,6 +1587,7 @@
     var newProduct = {
       id: uniqueId,
       name: name,
+      nameLogo: existing ? (existing.nameLogo || "") : "",
       brand: brandParts[0],
       brandKey: brandParts[1],
       binderPage: binderPage,

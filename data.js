@@ -86,7 +86,7 @@ window.TCFAH_DEFAULT_DATA = {
       technology: "Multimodal Phyto-Clinical Syringes & Aluminum Barrier Tubes",
       color: "#9A3412",
       badgeBg: "#FFEDD5",
-      cardImage: "assets/products/virulys.jpg",
+      cardImage: "assets/products/virulys.png",
       summary: "EU Regulation (EC) 183/2005 compliant veterinary nutraceutical manufacturer specializing in high-palatability, stress-free calibrated oral syringes and air-tight <25 °C aluminum tubes designed around multimodal feline & canine physiology."
     }
   ],
@@ -1073,7 +1073,8 @@ window.TCFAH_DEFAULT_DATA = {
     // ==================== BINDER PAGE 3 (BOTTOM): VITASIGNA CLINICAL PASTES ====================
     {
       id: "virulys",
-      name: "Virulys® (30 ml)",
+      name: "Virulys (30 ml)",
+      nameLogo: "assets/products/virulys-logo.png",
       brand: "Vitasigna",
       brandKey: "vitasigna",
       binderPage: 3,
@@ -1089,7 +1090,7 @@ window.TCFAH_DEFAULT_DATA = {
       packUnit: "ml",
       shelfLife: "24 months",
       storage: "Store in original packaging in a dry place below 25 °C. Protect from light and heat.",
-      image: "assets/products/virulys.jpg",
+      image: "assets/products/virulys.png",
       url: "https://vetsconcept.com/",
       slogan: "Beyond Lysine: Multimodal URI Resolution.",
       marketingMessage:
@@ -1128,7 +1129,8 @@ window.TCFAH_DEFAULT_DATA = {
     },
     {
       id: "diasolve",
-      name: "Diasolve® (15 ml)",
+      name: "Diasolve (15 ml)",
+      nameLogo: "assets/products/diasolve-logo.png",
       brand: "Vitasigna",
       brandKey: "vitasigna",
       binderPage: 3,
@@ -1144,7 +1146,7 @@ window.TCFAH_DEFAULT_DATA = {
       packUnit: "ml",
       shelfLife: "24 months",
       storage: "Store in original packaging in a dry place below 25 °C. Protect from light and heat.",
-      image: "assets/products/diasolve.jpg",
+      image: "assets/products/diasolve.png",
       url: "https://vetsconcept.com/",
       slogan: "Don't Just Bind It. Calm & Heal the Feline Gut.",
       marketingMessage:
@@ -1184,6 +1186,7 @@ window.TCFAH_DEFAULT_DATA = {
     {
       id: "hairlax",
       name: "Hairlax (50 g)",
+      nameLogo: "assets/products/hairlax-logo.png",
       brand: "Vitasigna",
       brandKey: "vitasigna",
       binderPage: 3,
@@ -1199,7 +1202,7 @@ window.TCFAH_DEFAULT_DATA = {
       packUnit: "g",
       shelfLife: "24 months",
       storage: "Store in original aluminum tube in a dry place below 25 °C.",
-      image: "assets/products/hairlax.jpg",
+      image: "assets/products/hairlax.png",
       url: "https://vetsconcept.com/",
       slogan: "Soften, Sweep & Prevent — 100% Paraffin-Free.",
       marketingMessage:
@@ -1238,6 +1241,7 @@ window.TCFAH_DEFAULT_DATA = {
     {
       id: "phytoaid",
       name: "PhytoAid (30 ml)",
+      nameLogo: "assets/products/phytoaid-logo.png",
       brand: "Vitasigna",
       brandKey: "vitasigna",
       binderPage: 3,
@@ -1253,7 +1257,7 @@ window.TCFAH_DEFAULT_DATA = {
       packUnit: "ml",
       shelfLife: "24 months",
       storage: "Store in original packaging in a dry place below 25 °C.",
-      image: "assets/products/phytoaid.jpg",
+      image: "assets/products/phytoaid.png",
       url: "https://vetsconcept.com/",
       slogan: "Beyond Hard-to-Pill Tablets: Complete 4-in-1 Hepato-Cardiac & Glutathione Recovery Paste.",
       marketingMessage:
@@ -1503,6 +1507,7 @@ window.TCFAH_DEFAULT_DATA = {
     {
       id: "optiderma",
       name: "OptiDerma (50 g)",
+      nameLogo: "assets/products/optiderma-logo.png",
       brand: "Vitasigna",
       brandKey: "vitasigna",
       binderPage: null,
@@ -1518,7 +1523,7 @@ window.TCFAH_DEFAULT_DATA = {
       packUnit: "g",
       shelfLife: "24 months",
       storage: "Store in original aluminum tube below 25 °C (prevents omega-3 oxidation).",
-      image: "assets/products/optiderma.svg",
+      image: "assets/products/optiderma.png",
       url: "https://vetsconcept.com/",
       slogan: "The UAE's First Palatable Dermal Matrix Paste — Zero Liquid-Oil Mess.",
       marketingMessage:
@@ -1559,6 +1564,7 @@ window.TCFAH_DEFAULT_DATA = {
     {
       id: "multimune",
       name: "MultiMune (30 ml)",
+      nameLogo: "assets/products/multimune-logo.png",
       brand: "Vitasigna",
       brandKey: "vitasigna",
       binderPage: null,
@@ -1574,7 +1580,7 @@ window.TCFAH_DEFAULT_DATA = {
       packUnit: "ml",
       shelfLife: "24 months",
       storage: "Store in original packaging in a dry place below 25 °C. Protect from light & heat.",
-      image: "assets/products/multimune.svg",
+      image: "assets/products/multimune.png",
       url: "https://vetsconcept.com/",
       slogan: "Astragalus + Dual Prebiotic + Full Multi-Vitamin & Trace Mineral Recovery Syringe.",
       marketingMessage:
