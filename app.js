@@ -1,13 +1,11 @@
 /* ==========================================================================
    THE CONCEPTORS FOR ANIMAL HEALTH (TCFAH) — CLINICAL COMPENDIUM CONTROLLER
    Powers Portfolio Filtering, 2027 Binder View, Dosage & Rx Builder,
-   TCFAH Scientific Hub, Monograph Modals, and Portfolio Expansion Studio
+   TCFAH Scientific Hub, and Clinical Monograph Modals
    ========================================================================== */
 
 (function () {
   "use strict";
-
-  var STORAGE_KEY = "TCFAH_PORTFOLIO_DATA_V4";
 
   var FALLBACK_SYSTEMS = [
     "Immunity & Antiviral",
@@ -26,25 +24,6 @@
     "Avian & Falconry"
   ];
 
-  var DEFAULT_CALC_PRESETS = {
-    per_kg_bid: { type: "per_kg_bid", ratePerKg: 0.2, freqPerDay: 2, unit: "ml", minDose: 0.25 },
-    per_kg_sid: { type: "per_kg_sid", ratePerKg: 0.2, freqPerDay: 1, unit: "ml", minDose: 0.25 },
-    cat_stage_bid: { type: "cat_stage_bid", kittenDose: 1, adultDose: 2, freqPerDay: 2, unit: "ml", maxDays: 15 },
-    cat_stage_sid: { type: "cat_stage_sid", kittenDose: 1, adultDose: 2, freqPerDay: 1, unit: "ml", maxDays: 14 },
-    cat_cm_sid: { type: "cat_cm_sid", kittenCm: 1.5, adultCm: 5, gramsPerCm: 0.6, freqPerDay: 1, unit: "cm" },
-    cat_dog_stage_sid: {
-      type: "cat_dog_stage_sid",
-      kittenCm: 2,
-      catLoadingCm: 4,
-      catMaintCm: 2,
-      dogCmPer5Kg: 4,
-      gramsPerCm: 0.625,
-      unit: "cm"
-    },
-    phyto_weight: { type: "phyto_weight", freqPerDay: 2, unit: "ml" },
-    fixed: { type: "fixed", fixedDose: 1, freqPerDay: 1, unit: "dose", fixedNote: "" }
-  };
-
   var appData = null;
   var state = {
     activeTab: "compendium",
@@ -59,13 +38,12 @@
     rxIds: ["viusid-pets", "asbrip-pets"],
     rxProtocolTitle: null,
     rxProtocolNote: null,
-    editingId: null,
     currentModalProductId: null,
     binderDrawerOpen: { 1: false, 2: false, 3: false },
     toastTimer: null
   };
 
-  /* -------------------- STORAGE & UTILITIES -------------------- */
+  /* -------------------- DATA & UTILITIES -------------------- */
 
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -80,37 +58,8 @@
       clinicalCases: [],
       products: []
     });
-
-    try {
-      if (typeof localStorage !== "undefined") {
-        var raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
-            base.products = parsed.products.filter(function (p) { return p && p.brandKey !== "nuion"; });
-            if (parsed.company) base.company = parsed.company;
-            if (Array.isArray(parsed.partners) && parsed.partners.length) base.partners = parsed.partners.filter(function (pt) { return pt && pt.key !== "nuion"; });
-            if (Array.isArray(parsed.sciencePillars) && parsed.sciencePillars.length) base.sciencePillars = parsed.sciencePillars.filter(function (sp) { return sp && sp.partnerKey !== "nuion"; });
-            if (Array.isArray(parsed.protocols) && parsed.protocols.length) base.protocols = parsed.protocols;
-            if (Array.isArray(parsed.clinicalCases) && parsed.clinicalCases.length) base.clinicalCases = parsed.clinicalCases;
-          }
-        }
-      }
-    } catch (err) {
-      console.warn("Unable to read saved portfolio data from localStorage:", err);
-    }
     base.products = (base.products || []).filter(function (p) { return p && p.brandKey !== "nuion"; });
     return base;
-  }
-
-  function saveAppData() {
-    try {
-      if (typeof localStorage !== "undefined") {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      }
-    } catch (err) {
-      console.warn("Unable to persist portfolio data to localStorage:", err);
-    }
   }
 
   function escapeHtml(val) {
@@ -142,13 +91,6 @@
     var t = url.trim();
     if (t.indexOf("https://") === 0 || t.indexOf("http://") === 0) return t;
     return "";
-  }
-
-  function slugify(str) {
-    return String(str || "custom-product")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "") || "custom-product";
   }
 
   function byId(id) {
@@ -490,22 +432,6 @@
         }).join("");
       select.value = systems.indexOf(prev) !== -1 ? prev : "all";
       state.filters.system = select.value;
-    }
-
-    var boxes = byId("ed-systems-boxes");
-    if (boxes) {
-      var checkedMap = {};
-      var currentChecks = boxes.querySelectorAll("input[type='checkbox']");
-      for (var i = 0; i < currentChecks.length; i++) {
-        if (currentChecks[i].checked) checkedMap[currentChecks[i].value] = true;
-      }
-      boxes.innerHTML = systems.map(function (s) {
-        return (
-          '<label><input type="checkbox" value="' + escapeHtml(s) + '"' +
-          (checkedMap[s] ? " checked" : "") +
-          ' /> ' + escapeHtml(s) + '</label>'
-        );
-      }).join("");
     }
   }
 
@@ -1303,7 +1229,6 @@
             '<button class="btn btn-secondary" onclick="copyProductMonograph(\'' + pid + '\')">📋 Copy Monograph Summary</button>' +
             '<button class="btn btn-ghost" onclick="window.print()">🖨️ Print</button>' +
             (extUrl ? '<a href="' + escapeHtml(extUrl) + '" target="_blank" rel="noopener" class="btn btn-ghost">🌐 vetsconcept.com</a>' : '') +
-            '<button class="btn btn-ghost" onclick="closeProductModal(); switchTab(\'manage\'); loadProductIntoEditor(\'' + pid + '\');">✏️ Edit / Add Details</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -1378,332 +1303,6 @@
     }
   }
 
-  /* -------------------- RENDERING & CRUD: MANAGE / EXPAND STUDIO -------------------- */
-
-  function renderManageView() {
-    var listEl = byId("manage-product-list");
-    var countEl = byId("manage-count");
-    if (countEl) countEl.textContent = String(appData.products.length);
-    if (!listEl) return;
-
-    var q = byId("manage-search") ? byId("manage-search").value.trim().toLowerCase() : "";
-    var matches = appData.products.filter(function (p) {
-      if (!q) return true;
-      return (p.name + " " + p.brand + " " + p.category + " " + (p.sku || "")).toLowerCase().indexOf(q) !== -1;
-    });
-
-    listEl.innerHTML = matches.map(function (p) {
-      var active = state.editingId === p.id;
-      return (
-        '<button type="button" class="manage-list-item' + (active ? ' active' : '') + '" onclick="loadProductIntoEditor(\'' + escapeHtml(p.id) + '\')">' +
-          '<span>' + escapeHtml(p.name) + '</span>' +
-          '<span class="manage-list-sub">' + escapeHtml(p.brand) + ' · ' + (p.binderPage ? 'Binder Pg ' + p.binderPage : 'Extended') + '</span>' +
-        '</button>'
-      );
-    }).join("");
-  }
-
-  function addCompositionRow(name, role, concentration) {
-    var rows = byId("ed-comp-rows");
-    if (!rows) return;
-    var row = document.createElement("div");
-    row.className = "comp-edit-row";
-    row.innerHTML =
-      '<input type="text" class="comp-name" placeholder="Ingredient name" value="' + escapeHtml(name || "") + '" />' +
-      '<input type="text" class="comp-role" placeholder="Clinical role" value="' + escapeHtml(role || "") + '" />' +
-      '<input type="text" class="comp-conc" placeholder="Concentration / % / mg" value="' + escapeHtml(concentration || "") + '" />' +
-      '<button type="button" class="btn btn-sm btn-ghost" title="Remove row">✕</button>';
-    row.querySelector("button").addEventListener("click", function () {
-      if (rows.children.length > 1) {
-        rows.removeChild(row);
-      } else {
-        row.querySelector(".comp-name").value = "";
-        row.querySelector(".comp-role").value = "";
-        row.querySelector(".comp-conc").value = "";
-      }
-    });
-    rows.appendChild(row);
-  }
-
-  function startNewProductForm() {
-    state.editingId = null;
-    if (byId("edit-original-id")) byId("edit-original-id").value = "";
-    if (byId("editor-title")) byId("editor-title").textContent = "Add New Veterinary Product";
-    if (byId("editor-status")) byId("editor-status").textContent = "New Entry";
-    if (byId("ed-delete-btn")) byId("ed-delete-btn").hidden = true;
-
-    var form = byId("product-editor-form");
-    if (form) form.reset();
-
-    // Check Cats & Dogs by default for new entries
-    var spBoxes = document.querySelectorAll("#ed-species-boxes input[type='checkbox']");
-    for (var i = 0; i < spBoxes.length; i++) {
-      spBoxes[i].checked = spBoxes[i].value === "Cats" || spBoxes[i].value === "Dogs";
-    }
-    var sysBoxes = document.querySelectorAll("#ed-systems-boxes input[type='checkbox']");
-    for (var j = 0; j < sysBoxes.length; j++) {
-      sysBoxes[j].checked = false;
-    }
-
-    var compRows = byId("ed-comp-rows");
-    if (compRows) compRows.innerHTML = "";
-    addCompositionRow("", "", "");
-    addCompositionRow("", "", "");
-    renderManageView();
-    if (byId("ed-name")) byId("ed-name").focus();
-  }
-
-  function loadProductIntoEditor(productId) {
-    var p = getProductById(productId);
-    if (!p) return;
-
-    state.editingId = p.id;
-    if (byId("edit-original-id")) byId("edit-original-id").value = p.id;
-    if (byId("editor-title")) byId("editor-title").textContent = "Editing: " + p.name;
-    if (byId("editor-status")) byId("editor-status").textContent = "Loaded (" + (p.sku || p.id) + ")";
-    if (byId("ed-delete-btn")) byId("ed-delete-btn").hidden = false;
-
-    byId("ed-name").value = p.name || "";
-    byId("ed-brand").value = (p.brand || "Catalysis S.L.") + "|" + (p.brandKey || "catalysis");
-    byId("ed-scope").value = p.portfolioScope === "binder" && p.binderPage ? "binder|" + p.binderPage : "extended|";
-    byId("ed-category").value = p.category || "";
-    byId("ed-sku").value = p.sku || "";
-    byId("ed-barcode").value = p.barcode || "";
-    byId("ed-packaging").value = p.packaging || "";
-    byId("ed-pack-num").value = p.packSizeNum || "";
-    byId("ed-pack-unit").value = p.packUnit || "";
-
-    var spBoxes = document.querySelectorAll("#ed-species-boxes input[type='checkbox']");
-    for (var i = 0; i < spBoxes.length; i++) {
-      spBoxes[i].checked = (p.species || []).indexOf(spBoxes[i].value) !== -1;
-    }
-
-    var sysBoxes = document.querySelectorAll("#ed-systems-boxes input[type='checkbox']");
-    for (var j = 0; j < sysBoxes.length; j++) {
-      sysBoxes[j].checked = (p.systems || []).indexOf(sysBoxes[j].value) !== -1;
-    }
-
-    byId("ed-slogan").value = p.slogan || "";
-    byId("ed-marketing").value = p.marketingMessage || "";
-    byId("ed-twist").value = p.scientificTwist || "";
-    byId("ed-rep-hook").value = p.repHook || "";
-    byId("ed-main-ing").value = p.mainIngredientsSummary || "";
-    byId("ed-analytical").value = p.analyticalConstituents || "";
-    byId("ed-image").value = p.image || "";
-    byId("ed-indications").value = (p.indications || []).join("\n");
-    byId("ed-mechanisms").value = (p.mechanismOfAction || []).join("\n");
-    byId("ed-dosing-text").value = p.dosingText || "";
-
-    var calcSel = byId("ed-calc-type");
-    var calcType = (p.dosingCalc && p.dosingCalc.type) ? p.dosingCalc.type : "fixed";
-    var hasOption = false;
-    for (var k = 0; k < calcSel.options.length; k++) {
-      if (calcSel.options[k].value === calcType) { hasOption = true; break; }
-    }
-    calcSel.value = hasOption ? calcType : "fixed";
-
-    byId("ed-evidence").value = [p.clinicalEvidence || "", p.clinicalSafetyNote || ""].filter(Boolean).join("\n\nSafety Note: ");
-    byId("ed-custom-notes").value = p.customNotes || "";
-
-    var compRows = byId("ed-comp-rows");
-    compRows.innerHTML = "";
-    if (Array.isArray(p.fullComposition) && p.fullComposition.length) {
-      p.fullComposition.forEach(function (c) {
-        addCompositionRow(c.name, c.role, c.concentration);
-      });
-    } else {
-      addCompositionRow("", "", "");
-    }
-
-    renderManageView();
-  }
-
-  function saveProductFromForm(event) {
-    event.preventDefault();
-
-    var origId = byId("edit-original-id").value.trim();
-    var existing = origId ? getProductById(origId) : null;
-
-    var name = byId("ed-name").value.trim();
-    if (!name) return;
-
-    var brandParts = (byId("ed-brand").value || "Catalysis S.L.|catalysis").split("|");
-    var scopeParts = (byId("ed-scope").value || "extended|").split("|");
-    var binderPage = scopeParts[0] === "binder" && scopeParts[1] ? Number(scopeParts[1]) : null;
-
-    var species = [];
-    var spBoxes = document.querySelectorAll("#ed-species-boxes input[type='checkbox']");
-    for (var i = 0; i < spBoxes.length; i++) {
-      if (spBoxes[i].checked) species.push(spBoxes[i].value);
-    }
-    if (!species.length) species = ["Dogs", "Cats"];
-
-    var systems = [];
-    var sysBoxes = document.querySelectorAll("#ed-systems-boxes input[type='checkbox']");
-    for (var j = 0; j < sysBoxes.length; j++) {
-      if (sysBoxes[j].checked) systems.push(sysBoxes[j].value);
-    }
-    if (!systems.length) systems = ["Immunity & Antiviral"];
-
-    var compList = [];
-    var compRowEls = document.querySelectorAll("#ed-comp-rows .comp-edit-row");
-    for (var c = 0; c < compRowEls.length; c++) {
-      var cname = compRowEls[c].querySelector(".comp-name").value.trim();
-      var crole = compRowEls[c].querySelector(".comp-role").value.trim();
-      var cconc = compRowEls[c].querySelector(".comp-conc").value.trim();
-      if (cname || crole || cconc) {
-        compList.push({ name: cname || "Ingredient", role: crole, concentration: cconc });
-      }
-    }
-
-    var calcMode = byId("ed-calc-type").value || "fixed";
-    var calcObj;
-    if (existing && existing.dosingCalc && (existing.dosingCalc.type === calcMode || (existing.dosingCalc.type === "avian" && calcMode === "fixed"))) {
-      calcObj = deepClone(existing.dosingCalc);
-    } else {
-      calcObj = deepClone(DEFAULT_CALC_PRESETS[calcMode] || DEFAULT_CALC_PRESETS.fixed);
-    }
-
-    var rawEvidence = byId("ed-evidence").value.trim();
-    var evidenceMain = rawEvidence;
-    var safetyNote = existing ? (existing.clinicalSafetyNote || "") : "";
-    var safetyMarker = rawEvidence.indexOf("Safety Note:");
-    if (safetyMarker !== -1) {
-      evidenceMain = rawEvidence.slice(0, safetyMarker).trim();
-      safetyNote = rawEvidence.slice(safetyMarker + "Safety Note:".length).trim();
-    }
-
-    var uniqueId = origId;
-    if (!uniqueId) {
-      var baseSlug = slugify(name);
-      uniqueId = baseSlug;
-      var suffix = 2;
-      while (getProductById(uniqueId)) {
-        uniqueId = baseSlug + "-" + suffix;
-        suffix++;
-      }
-    }
-
-    var newProduct = {
-      id: uniqueId,
-      name: name,
-      nameLogo: existing ? (existing.nameLogo || "") : "",
-      brand: brandParts[0],
-      brandKey: brandParts[1],
-      binderPage: binderPage,
-      portfolioScope: scopeParts[0] === "binder" ? "binder" : "extended",
-      sku: byId("ed-sku").value.trim(),
-      barcode: byId("ed-barcode").value.trim(),
-      category: byId("ed-category").value.trim(),
-      systems: systems,
-      species: species,
-      form: existing ? (existing.form || "Veterinary Formulation") : "Veterinary Formulation",
-      packaging: byId("ed-packaging").value.trim(),
-      packSizeNum: Number(byId("ed-pack-num").value) || 0,
-      packUnit: byId("ed-pack-unit").value.trim() || "ml",
-      shelfLife: existing ? (existing.shelfLife || "24–36 months") : "24–36 months",
-      storage: existing ? (existing.storage || "Store in a cool, dry place (<25 °C).") : "Store in a cool, dry place (<25 °C).",
-      image: byId("ed-image").value.trim() || "assets/brand/tcfa-logo.png",
-      url: existing ? (existing.url || "https://vetsconcept.com/") : "https://vetsconcept.com/",
-      slogan: byId("ed-slogan").value.trim(),
-      marketingMessage: byId("ed-marketing").value.trim(),
-      repHook: byId("ed-rep-hook").value.trim(),
-      scientificTwist: byId("ed-twist").value.trim(),
-      mainIngredientsSummary: byId("ed-main-ing").value.trim(),
-      fullComposition: compList,
-      analyticalConstituents: byId("ed-analytical").value.trim(),
-      indications: byId("ed-indications").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean),
-      mechanismOfAction: byId("ed-mechanisms").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean),
-      dosingText: byId("ed-dosing-text").value.trim(),
-      dosingCalc: calcObj,
-      clinicalEvidence: evidenceMain,
-      clinicalSafetyNote: safetyNote,
-      customNotes: byId("ed-custom-notes").value.trim()
-    };
-
-    if (existing) {
-      for (var pIdx = 0; pIdx < appData.products.length; pIdx++) {
-        if (appData.products[pIdx].id === origId) {
-          appData.products[pIdx] = newProduct;
-          break;
-        }
-      }
-      showToast("Updated " + newProduct.name + " and saved locally.");
-    } else {
-      appData.products.push(newProduct);
-      showToast("Added " + newProduct.name + " to your portfolio!");
-    }
-
-    saveAppData();
-    populateSystemControls();
-    renderAllViews();
-    loadProductIntoEditor(newProduct.id);
-  }
-
-  function deleteEditingProduct() {
-    var origId = byId("edit-original-id") ? byId("edit-original-id").value.trim() : "";
-    if (!origId) return;
-    var p = getProductById(origId);
-    if (!p) return;
-    if (typeof window !== "undefined" && window.confirm && !window.confirm("Remove " + p.name + " from this portfolio?")) {
-      return;
-    }
-
-    appData.products = appData.products.filter(function (item) { return item.id !== origId; });
-    state.rxIds = state.rxIds.filter(function (id) { return id !== origId; });
-    saveAppData();
-    renderAllViews();
-    startNewProductForm();
-    showToast("Deleted " + p.name);
-  }
-
-  function triggerDownload(filename, content, mimeType) {
-    var blob = new Blob([content], { type: mimeType });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-  }
-
-  function downloadUpdatedDataJs() {
-    var banner =
-      "/* ==========================================================================\n" +
-      "   THE CONCEPTORS FOR ANIMAL HEALTH (TCFAH) — CLINICAL PORTFOLIO DATABASE\n" +
-      "   Exported from Expand / Edit Data Studio on " + new Date().toISOString().slice(0, 10) + "\n" +
-      "   Replace data.js in the application folder to share updates with doctors.\n" +
-      "   ========================================================================== */\n\n";
-    var jsSource = banner + "window.TCFAH_DEFAULT_DATA = " + JSON.stringify(appData, null, 2) + ";\n";
-    triggerDownload("data.js", jsSource, "application/javascript;charset=utf-8");
-    showToast("Downloaded updated data.js — replace data.js in this folder to publish permanently.");
-  }
-
-  function exportJsonBackup() {
-    var dateStamp = new Date().toISOString().slice(0, 10);
-    triggerDownload("tcfah-portfolio-" + dateStamp + ".json", JSON.stringify(appData, null, 2), "application/json;charset=utf-8");
-    showToast("Exported portfolio JSON backup.");
-  }
-
-  function resetPortfolioToDefault() {
-    if (typeof window !== "undefined" && window.confirm && !window.confirm("Reset all products and edits back to the original 2027 TCFAH default dataset?")) {
-      return;
-    }
-    try {
-      if (typeof localStorage !== "undefined") localStorage.removeItem(STORAGE_KEY);
-    } catch (e) {}
-    appData = deepClone(window.TCFAH_DEFAULT_DATA);
-    state.rxIds = ["viusid-pets", "asbrip-pets"];
-    state.rxProtocolTitle = null;
-    state.rxProtocolNote = null;
-    populateSystemControls();
-    renderAllViews();
-    startNewProductForm();
-    showToast("Restored original 25-SKU TCFAH dataset.");
-  }
-
   /* -------------------- EVENT BINDING & BOOTSTRAP -------------------- */
 
   function renderAllViews() {
@@ -1712,7 +1311,6 @@
     renderBinderView();
     renderProtocolsView();
     renderAboutView();
-    renderManageView();
   }
 
   function bindEvents() {
@@ -1785,55 +1383,6 @@
     if (rxSpecies) rxSpecies.addEventListener("change", renderRxTable);
     if (rxWeight) rxWeight.addEventListener("input", renderRxTable);
 
-    var manageSearch = byId("manage-search");
-    if (manageSearch) manageSearch.addEventListener("input", renderManageView);
-
-    var imgUpload = byId("ed-image-upload");
-    if (imgUpload) {
-      imgUpload.addEventListener("change", function () {
-        var file = imgUpload.files && imgUpload.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function (evt) {
-          if (byId("ed-image") && evt.target && evt.target.result) {
-            byId("ed-image").value = evt.target.result;
-            showToast("Image loaded into form — click Save Product Changes.");
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    var jsonImport = byId("import-json-input");
-    if (jsonImport) {
-      jsonImport.addEventListener("change", function () {
-        var file = jsonImport.files && jsonImport.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function (evt) {
-          try {
-            var parsed = JSON.parse(evt.target.result);
-            if (Array.isArray(parsed)) {
-              appData.products = parsed;
-            } else if (parsed && Array.isArray(parsed.products)) {
-              appData = Object.assign({}, appData, parsed);
-            } else {
-              throw new Error("Invalid JSON schema");
-            }
-            saveAppData();
-            populateSystemControls();
-            renderAllViews();
-            startNewProductForm();
-            showToast("Imported " + appData.products.length + " products from JSON!");
-          } catch (err) {
-            showToast("Invalid JSON file — must contain TCFAH products array.");
-          }
-          jsonImport.value = "";
-        };
-        reader.readAsText(file);
-      });
-    }
-
     var productModal = byId("product-modal");
     if (productModal) {
       productModal.addEventListener("click", function (evt) {
@@ -1856,7 +1405,6 @@
     populateSystemControls();
     bindEvents();
     renderAllViews();
-    startNewProductForm();
   }
 
   // Expose handlers required by inline HTML attributes and tests
@@ -1876,14 +1424,6 @@
   window.removeRxProduct = removeRxProduct;
   window.clearRxList = clearRxList;
   window.copyRxSummary = copyRxSummary;
-  window.startNewProductForm = startNewProductForm;
-  window.loadProductIntoEditor = loadProductIntoEditor;
-  window.saveProductFromForm = saveProductFromForm;
-  window.addCompositionRow = addCompositionRow;
-  window.deleteEditingProduct = deleteEditingProduct;
-  window.downloadUpdatedDataJs = downloadUpdatedDataJs;
-  window.exportJsonBackup = exportJsonBackup;
-  window.resetPortfolioToDefault = resetPortfolioToDefault;
   window.TCFAH_CALC = calculateProductDose;
 
   if (typeof document !== "undefined") {
