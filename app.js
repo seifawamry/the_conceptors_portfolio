@@ -1053,10 +1053,8 @@
         '</div>' +
         '<div class="address-box">' +
           '<img src="' + escapeHtml(safeImageSrc(co.logo)) + '" alt="TCFAH" style="height:44px;background:#fff;padding:5px 10px;border-radius:8px;margin-bottom:10px;" />' +
-          '<strong>🇦🇪 UAE Office (Dubai)</strong>' +
-          '<div>' + escapeHtml(co.dubaiAddress) + '</div>' +
-          '<strong>🇫🇷 European Headquarters (Est. 2011)</strong>' +
-          '<div>' + escapeHtml(co.parisAddress) + '</div>' +
+          '<strong>🌐 Official Website</strong>' +
+          '<div><a href="' + escapeHtml(safeExternalUrl(co.website)) + '" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">www.vetsconcept.com</a></div>' +
           '<strong>📧 Medical &amp; Clinical Desk</strong>' +
           '<div><a href="mailto:' + escapeHtml(co.email) + '" style="color:#fff;text-decoration:underline;">' + escapeHtml(co.email) + '</a></div>' +
         '</div>' +

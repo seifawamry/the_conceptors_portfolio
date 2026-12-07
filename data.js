@@ -11,8 +11,6 @@ window.TCFAH_DEFAULT_DATA = {
     tagline: "Dedicated to Animal Well-Being · Veterinary Innovation Across the UAE",
     foundedDubai: 2020,
     parentCompany: "The Conceptors SAS (Paris, France — est. 2011)",
-    parisAddress: "7, Rue de Castellane, Paris 75008, France",
-    dubaiAddress: "365 Schon Business Park, Dubai Investment Park 1 (DIP 1), Dubai, UAE",
     email: "Info@Vetsconcept.com",
     website: "https://www.vetsconcept.com",
     linkedin: "https://www.linkedin.com/company/the-conceptors-for-animal-health/",
@@ -53,7 +51,7 @@ window.TCFAH_DEFAULT_DATA = {
       {
         title: "Temperature-Controlled UAE Distribution",
         icon: "truck",
-        desc: "Climate-controlled DIP 1 Dubai warehousing (<25 °C storage) serving 400+ UAE veterinary clinics, hospitals, and specialist vet pharmacies."
+        desc: "Climate-controlled UAE warehousing (<25 °C storage) serving 400+ UAE veterinary clinics, hospitals, and specialist vet pharmacies."
       }
     ]
   },
