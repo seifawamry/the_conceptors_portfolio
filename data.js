@@ -21,7 +21,7 @@ window.TCFAH_DEFAULT_DATA = {
       "Bridging global veterinary biotechnology and evidence-based clinical nutrition with UAE veterinarians—empowering clinics with multimodal, safe, and high-compliance therapeutics across companion animals and hunting falcons.",
     stats: [
       { value: "400+", label: "UAE Veterinary Clinics Served", detail: "79.9% active business via clinics & hospitals" },
-      { value: "25", label: "Clinical Formulations", detail: "19 Binder Core SKUs + 6 Extended Specialty SKUs" },
+      { value: "23", label: "Clinical Formulations", detail: "19 Binder Core SKUs + 4 Extended Specialty SKUs" },
       { value: "3", label: "Global Scientific Partners", detail: "Catalysis (ES), B.A.R.D (CZ), Vitasigna (TR)" },
       { value: "UAE", label: "Dedicated UAE Coverage", detail: "Dubai, Abu Dhabi, Al Ain, Sharjah & Northern Emirates" }
     ],
@@ -1296,112 +1296,7 @@ window.TCFAH_DEFAULT_DATA = {
       customNotes: ""
     },
 
-    // ==================== EXTENDED PORTFOLIO: CATALYSIS, BARD, VITASIGNA WAVE 2 ====================
-    {
-      id: "diamel-pets",
-      name: "DIAMEL® Pets",
-      brand: "Catalysis S.L.",
-      brandKey: "catalysis",
-      binderPage: null,
-      portfolioScope: "extended",
-      sku: "CAT-DIA-13",
-      barcode: "8470001592927",
-      category: "Endocrinology · Type 1 & 2 Diabetes Support",
-      systems: ["Metabolic, Obesity & Diabetes"],
-      species: ["Dogs", "Cats"],
-      form: "Oral Solution",
-      packaging: "30 ml & 150 ml bottles with graduated dosing syringe",
-      packSizeNum: 150,
-      packUnit: "ml",
-      shelfLife: "36 months",
-      storage: "Store in a cool, dry place (<25 °C).",
-      image: "assets/products/diamel-pets.webp",
-      url: "https://vetsconcept.com/products/diamel-pets/",
-      slogan: "Activated Special Antioxidants for Types 1 & 2 Diabetes — Reduces Glucose Absorption by 30%.",
-      marketingMessage:
-        "MAT-activated glycemic and pancreatic beta-cell protectant combining Lettuce & Cranberry/Blueberry extracts, L-Carnitine, Arginine, Ornithine, Glycine, Chromium, Zinc, and B-Complex. Inhibits intestinal glucose absorption by up to 30%, protects beta-cells from glucotoxicity/ROS, and helps normalize glucose, cholesterol, uric acid, and triglycerides within 8 weeks.",
-      repHook:
-        "An indispensable co-therapy for difficult-to-regulate diabetic dogs & cats—cuts post-prandial glucose spikes by 30%, protects diabetic retinas/kidneys from microvascular ROS, and smooths insulin curves.",
-      scientificTwist:
-        "Oxidative stress accelerates pancreatic beta-cell apoptosis and insulin resistance. DIAMEL® combines gut glucose-absorption inhibitors (Cranberry/Lettuce) with Chromium + Arginine/Ornithine insulin-receptor sensitization.",
-      mainIngredientsSummary: "Activated L-Carnitine, Arginine, Ornithine, Glycine, Chromium, Zinc, Lettuce & Berry Extracts.",
-      fullComposition: [
-        { name: "Lettuce & Cranberry / Blueberry Extracts", role: "Inhibits intestinal glucose absorption by ~30% & spares pancreatic beta-cells", concentration: "MAT botanical core" },
-        { name: "L-Carnitine + L-Arginine + L-Ornithine + Glycine", role: "Enhances peripheral glucose uptake, insulin signaling & lipid metabolism", concentration: "Activated amino complex" },
-        { name: "Chromium + Zinc Sulfate", role: "Potentiates insulin receptor tyrosine kinase & pancreatic insulin storage", concentration: "Trace metabolic cofactors" },
-        { name: "Glutathione, Vit C, Beta-Carotene & B-Complex", role: "Shields microvascular retina, nerves & glomeruli from hyperglycemia ROS", concentration: "Antioxidant shield" }
-      ],
-      analyticalConstituents: "Palatable oral solution (30 ml & 150 ml).",
-      indications: [
-        "Type 1 (insulin-dependent canine) & Type 2 (feline) Diabetes Mellitus adjuvant support",
-        "Insulin resistance, post-prandial hyperglycemia swings, and difficult-to-stabilize diabetic curves",
-        "Diabetic dyslipidemia (elevated triglycerides & cholesterol), hypertension & cataract/nephropathy protection",
-        "Prediabetic obese cats alongside weight management"
-      ],
-      mechanismOfAction: [
-        "Lettuce extract fraction reduces intestinal glucose transport by up to 30% following meals.",
-        "Protects remaining pancreatic islet beta-cells from oxidative glucotoxicity and stimulates endogenous insulin response.",
-        "Improves peripheral cellular insulin sensitivity and normalizes triglycerides & uric acid over an 8-week curve."
-      ],
-      dosingText: "1 ml per 5 kg body weight every 12 hours (BID). Monitor blood glucose curves closely to adjust insulin dose if sensitivity improves.",
-      dosingCalc: { type: "per_kg_bid", ratePerKg: 0.2, freqPerDay: 2, unit: "ml", minDose: 0.25 },
-      clinicalEvidence:
-        "Catalysis veterinary metabolic data demonstrates improved glycemic control, cholesterol/triglyceride normalization, and reduced vascular complications over 8 weeks of adjunctive use.",
-      clinicalSafetyNote: "Monitor blood glucose regularly when co-administering with exogenous insulin (Lente/Glargine) to avoid hypoglycemia as sensitivity improves.",
-      customNotes: ""
-    },
-    {
-      id: "alzer-pets",
-      name: "ALZER® Pets",
-      brand: "Catalysis S.L.",
-      brandKey: "catalysis",
-      binderPage: null,
-      portfolioScope: "extended",
-      sku: "CAT-ALZ-14",
-      barcode: "8470001592934",
-      category: "Geriatric Neurology · Cognitive Dysfunction (CDS)",
-      systems: ["Neurology & Cognitive"],
-      species: ["Dogs", "Cats"],
-      form: "Oral Solution",
-      packaging: "30 ml & 150 ml bottles with graduated dosing syringe",
-      packSizeNum: 150,
-      packUnit: "ml",
-      shelfLife: "36 months",
-      storage: "Store in a cool, dry place (<25 °C).",
-      image: "assets/products/alzer-pets.webp",
-      url: "https://vetsconcept.com/products/alzer-pets/",
-      slogan: "Activated Ginkgo Biloba for Canine & Feline Cognitive Dysfunction.",
-      marketingMessage:
-        "Neuroprotective MAT solution formulated for senior pets with Cognitive Dysfunction Syndrome (CDS — canine/feline dementia). Unites Ginkgo biloba microcirculation enhancement with Acetyl-L-Carnitine, Phosphatidylserine, Alpha Lipoic Acid, Betaine, and L-Arginine to clear hippocampal oxidative stress, stabilize sleep-wake cycles, and reverse disorientation and night-time vocalization.",
-      repHook:
-        "Ask vets: 'How many senior owners complain their old dog paces at night, stares at walls, or forgets house-training?' ALZER® combines Phosphatidylserine + Acetyl-L-Carnitine + Ginkgo to protect the aging brain.",
-      scientificTwist:
-        "The brain consumes 20% of body oxygen and suffers rapid amyloid-beta lipid peroxidation with age. ALZER® crosses the blood-brain barrier with MAT-activated Ginkgo + Acetyl-L-Carnitine + Phosphatidylserine to restore cholinergic neurotransmission and hippocampal membrane fluidity.",
-      mainIngredientsSummary: "Activated Ginkgo Biloba, Acetyl-L-Carnitine, Alpha Lipoic Acid, Phosphatidylserine, Betaine & Arginine.",
-      fullComposition: [
-        { name: "Ginkgo Biloba Dry Extract (MAT-Activated)", role: "Enhances cerebral capillary perfusion, oxygenation & PAF antagonism", concentration: "Neuro-vascular active" },
-        { name: "Phosphatidylserine", role: "Key hippocampal neuronal membrane phospholipid restoring memory & synaptic speed", concentration: "Neuro-structural lipid" },
-        { name: "Acetyl-L-Carnitine (ALC) & Alpha Lipoic Acid", role: "Crosses BBB to energize neuronal mitochondria & fuel acetylcholine synthesis", concentration: "Mitochondrial rescue pair" },
-        { name: "Lettuce Extract, Betaine & L-Arginine", role: "Calms nocturnal restlessness while supporting senior gastric digestion & nutrient absorption", concentration: "Cognitive-digestive support" }
-      ],
-      analyticalConstituents: "Palatable oral solution (30 ml & 150 ml).",
-      indications: [
-        "Canine & Feline Cognitive Dysfunction Syndrome (CDS / DISHA signs: Disorientation, altered Interactions, Sleep-wake reversal, House-soiling, Activity changes)",
-        "Senior memory loss, learning impairment, staring at walls, and nocturnal pacing/howling",
-        "Adjuvant neuroprotection following vestibular syndrome or cerebrovascular ischemia"
-      ],
-      mechanismOfAction: [
-        "Improves cerebral microcirculation and oxygen delivery while shielding the blood-brain barrier from free-radical degradation.",
-        "Preserves hippocampal neuron plasticity via Phosphatidylserine & Acetyl-L-Carnitine mitochondrial support.",
-        "Supports gastric hydrochloric secretion and absorption (Betaine + Arginine) in frail geriatric patients."
-      ],
-      dosingText: "1 ml per 5 kg body weight every 12 hours (BID) as ongoing geriatric support.",
-      dosingCalc: { type: "per_kg_bid", ratePerKg: 0.2, freqPerDay: 2, unit: "ml", minDose: 0.25 },
-      clinicalEvidence:
-        "Formulated specifically around documented veterinary CDS neuroprotective pathways targeting oxidative neurodegeneration and cholinergic decline in senior dogs and cats.",
-      clinicalSafetyNote: "Safe for chronic geriatric maintenance alongside joint (FOLREX®) and cardiac (KARDIOLI®) support.",
-      customNotes: ""
-    },
+    // ==================== EXTENDED PORTFOLIO: BARD & VITASIGNA WAVE 2 ====================
     {
       id: "pythie-ear-cleaner",
       name: "Pythie Pet Ear Cleaner",
