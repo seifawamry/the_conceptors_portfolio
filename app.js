@@ -360,8 +360,37 @@
       packBreakdown = [];
     }
 
+    var scheduleKind = "sid";
+    var dailyTotalText = "";
+    if (dailyConsumption > 0) {
+      if (calc.type === "per_kg_bid" || calc.type === "cat_stage_bid") {
+        scheduleKind = "bid";
+        dailyTotalText = Number(dailyConsumption.toFixed(2)) + " " + unitForPack + " / day";
+      } else if (calc.type === "phyto_weight") {
+        scheduleKind = "sid_bid";
+        var singlePhy = Number((dailyConsumption / 2).toFixed(2));
+        dailyTotalText = singlePhy + "–" + Number(dailyConsumption.toFixed(2)) + " " + unitForPack + " / day";
+      } else if (freqLabel.indexOf("weekly") !== -1 || freqLabel.indexOf("2–3x weekly") !== -1 || product.id === "ecosin" || product.id === "blue-cap-pets-shampoo") {
+        scheduleKind = "weekly";
+      } else if (calc.type === "cat_cm_sid" || calc.type === "cat_dog_stage_sid") {
+        scheduleKind = "sid";
+        dailyTotalText = "~" + Number(dailyConsumption.toFixed(2)) + " g / day";
+      } else if (product.id === "pythie-pet-ointment") {
+        scheduleKind = "topical";
+      } else {
+        scheduleKind = "sid";
+        dailyTotalText = Number(dailyConsumption.toFixed(2)) + " " + unitForPack + " / day";
+      }
+    } else if (product.id === "dermasin-oil" || product.id === "pythie-ear-cleaner" || product.id === "pythie-fresh-breath") {
+      scheduleKind = "topical";
+    } else if (freqLabel.indexOf("weekly") !== -1) {
+      scheduleKind = "weekly";
+    }
+
     return {
       singleDoseText: singleDoseText,
+      dailyTotalText: dailyTotalText,
+      scheduleKind: scheduleKind,
       freqLabel: freqLabel,
       packDaysText: packDaysText,
       packBreakdown: packBreakdown,
@@ -369,14 +398,32 @@
     };
   }
 
+  function renderScheduleBadgeHtml(calc) {
+    var kind = calc.scheduleKind || "sid";
+    var chip = "";
+    if (kind === "bid") {
+      chip = '<span class="sched-badge sched-bid">☀️ AM · 🌙 PM (Every 12h)</span>';
+    } else if (kind === "sid_bid") {
+      chip = '<span class="sched-badge sched-sidbid">☀️ 1–2× Daily</span>';
+    } else if (kind === "weekly") {
+      chip = '<span class="sched-badge sched-weekly">📅 2–3× Weekly</span>';
+    } else if (kind === "topical") {
+      chip = '<span class="sched-badge sched-topical">💧 Topical / Local</span>';
+    } else {
+      chip = '<span class="sched-badge sched-sid">☀️ Once Daily (24h)</span>';
+    }
+    return chip + '<div class="sched-route-sub">' + escapeHtml(calc.freqLabel) + '</div>';
+  }
+
   function renderPackSupplyHtml(calc) {
     if (calc.packBreakdown && calc.packBreakdown.length > 1) {
       return (
         '<div class="pack-supply-list">' +
-          calc.packBreakdown.map(function (b) {
+          calc.packBreakdown.map(function (b, idx) {
+            var cls = idx === 0 ? "pack-size-tag pack-size-sm" : "pack-size-tag pack-size-lg";
             return (
               '<div class="pack-supply-item">' +
-                '<span class="pack-size-tag">' + escapeHtml(b.sizeLabel) + '</span>' +
+                '<span class="' + cls + '">' + escapeHtml(b.sizeLabel) + '</span>' +
                 '<span class="pack-days-val">' + escapeHtml(b.daysText) + '</span>' +
               '</div>'
             );
@@ -384,7 +431,7 @@
         '</div>'
       );
     }
-    return '<span>' + escapeHtml(calc.packDaysText) + '</span>';
+    return '<span class="pack-single-val">' + escapeHtml(calc.packDaysText) + '</span>';
   }
 
   /* -------------------- NAVIGATION & MODE -------------------- */
@@ -721,20 +768,127 @@
 
   /* -------------------- RENDERING: PROTOCOLS & RX BUILDER -------------------- */
 
+  var WEIGHT_PRESET_CONFIG = {
+    cat_adult: { min: 1, max: 12, step: 0.5, presets: [2, 3, 4, 5, 7] },
+    kitten: { min: 0.3, max: 4, step: 0.1, presets: [0.5, 1, 1.5, 2, 2.5] },
+    dog_adult: { min: 2, max: 60, step: 0.5, presets: [5, 10, 15, 25, 40] },
+    falcon: { min: 0.4, max: 2.5, step: 0.1, presets: [0.8, 1.0, 1.2, 1.5] },
+    avian: { min: 0.1, max: 2.0, step: 0.1, presets: [0.1, 0.3, 0.5, 1.0] }
+  };
+
+  function getProtocolIcon(protoId) {
+    var icons = {
+      "feline-uri": "🫁",
+      "acute-diarrhea-abx": "🦠",
+      "canine-parvo-distemper": "🛡️",
+      "ringworm-pyoderma": "🔬",
+      "hepatic-detox": "🧬",
+      "urolithiasis": "💎",
+      "ortho-osteo": "🦴",
+      "falcon-performance": "🦅"
+    };
+    return icons[protoId] || "🩺";
+  }
+
+  function renderWeightPresets(stage) {
+    var presetsEl = byId("rx-weight-presets");
+    var slider = byId("rx-weight-slider");
+    var weightEl = byId("rx-weight");
+    var cfg = WEIGHT_PRESET_CONFIG[stage] || WEIGHT_PRESET_CONFIG.cat_adult;
+    var curWeight = weightEl ? Number(weightEl.value) || 4 : 4;
+
+    if (slider) {
+      slider.min = String(cfg.min);
+      slider.max = String(Math.max(cfg.max, curWeight));
+      slider.step = String(cfg.step);
+      slider.value = String(curWeight);
+    }
+    if (!presetsEl) return;
+
+    presetsEl.innerHTML =
+      '<span class="preset-label">Quick weights:</span>' +
+      cfg.presets.map(function (val) {
+        var activeCls = Math.abs(curWeight - val) < 0.05 ? " active" : "";
+        return (
+          '<button type="button" class="weight-preset-btn' + activeCls + '" onclick="setRxWeight(' + val + ')">' +
+            val + ' kg' +
+          '</button>'
+        );
+      }).join("");
+  }
+
+  function syncSpeciesAndWeightUI() {
+    var stage = byId("rx-species") ? byId("rx-species").value : "cat_adult";
+    var tiles = document.querySelectorAll("#rx-species-tiles .species-tile");
+    for (var i = 0; i < tiles.length; i++) {
+      tiles[i].classList.toggle("active", tiles[i].getAttribute("data-stage") === stage);
+    }
+    renderWeightPresets(stage);
+  }
+
+  function selectRxSpecies(stage) {
+    var speciesSelect = byId("rx-species");
+    var weightInput = byId("rx-weight");
+    if (speciesSelect) speciesSelect.value = stage;
+
+    if (weightInput) {
+      var cur = Number(weightInput.value) || 4;
+      if (stage === "kitten" && cur > 4) weightInput.value = "1.2";
+      else if (stage === "cat_adult" && (cur < 2 || cur > 12)) weightInput.value = "4";
+      else if (stage === "dog_adult" && cur < 6) weightInput.value = "15";
+      else if (stage === "falcon" && cur > 2.5) weightInput.value = "1.1";
+      else if (stage === "avian" && cur > 2) weightInput.value = "0.5";
+    }
+
+    syncSpeciesAndWeightUI();
+    renderRxTable();
+  }
+
+  function setRxWeight(val) {
+    var clamped = Math.max(0.1, Math.min(90, Number((Number(val) || 4).toFixed(1))));
+    var weightInput = byId("rx-weight");
+    if (weightInput) weightInput.value = String(clamped);
+    syncSpeciesAndWeightUI();
+    renderRxTable();
+  }
+
+  function stepRxWeight(delta) {
+    var stage = byId("rx-species") ? byId("rx-species").value : "cat_adult";
+    var weightInput = byId("rx-weight");
+    var cur = weightInput ? Number(weightInput.value) || 4 : 4;
+    var stepMag = stage === "kitten" || stage === "falcon" || stage === "avian" ? 0.1 : (stage === "dog_adult" && cur >= 10 ? 1 : 0.5);
+    var signedDelta = delta < 0 ? -stepMag : stepMag;
+    setRxWeight(cur + signedDelta);
+  }
+
   function renderProtocolsView() {
     var bundlesEl = byId("protocol-bundles-list");
     if (bundlesEl) {
       bundlesEl.innerHTML = (appData.protocols || []).map(function (pr) {
         var isActive = state.rxProtocolTitle === pr.title;
-        var names = (pr.productIds || []).map(function (pid) {
+        var thumbsHtml = (pr.productIds || []).map(function (pid) {
           var prod = getProductById(pid);
-          return prod ? prod.name : pid;
-        });
+          if (!prod) return "";
+          return (
+            '<span class="proto-prod-pill">' +
+              '<img src="' + escapeHtml(safeImageSrc(prod.image)) + '" alt="" onerror="this.style.display=\'none\'" />' +
+              '<span>' + escapeHtml(prod.name.replace(/\s*\([^)]+\)\s*$/, "")) + '</span>' +
+            '</span>'
+          );
+        }).join("");
         return (
           '<button type="button" class="protocol-bundle-btn' + (isActive ? ' active' : '') + '" onclick="loadProtocolBundle(\'' + escapeHtml(pr.id) + '\')">' +
-            '<div class="protocol-bundle-title">' + escapeHtml(pr.title) + ' <span style="font-weight:600;color:#0B6E4F;">(' + escapeHtml(pr.species) + ')</span></div>' +
-            '<div class="protocol-bundle-goal">' + escapeHtml(pr.clinicalGoal) + '</div>' +
-            '<div class="protocol-bundle-goal" style="margin-top:4px;font-weight:700;color:#0C2340;">Includes: ' + escapeHtml(names.join(" + ")) + '</div>' +
+            '<div class="proto-btn-top">' +
+              '<span class="proto-icon-box" aria-hidden="true">' + getProtocolIcon(pr.id) + '</span>' +
+              '<div class="proto-btn-head">' +
+                '<div class="protocol-bundle-title">' +
+                  '<span>' + escapeHtml(pr.title) + '</span>' +
+                  '<span class="proto-species-tag">' + (isActive ? '✓ Loaded · ' : '') + escapeHtml(pr.species) + '</span>' +
+                '</div>' +
+                '<div class="protocol-bundle-goal">' + escapeHtml(pr.clinicalGoal) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="proto-mini-thumbs">' + thumbsHtml + '</div>' +
           '</button>'
         );
       }).join("");
@@ -742,11 +896,22 @@
 
     var picker = byId("rx-product-select");
     if (picker) {
-      picker.innerHTML = appData.products.map(function (p) {
-        return '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + ' (' + escapeHtml(p.brand) + ')</option>';
+      var groups = [
+        { key: "catalysis", label: "Catalysis S.L. (MAT Oral Liquids & Dermatology)" },
+        { key: "bard", label: "B.A.R.D (Pythium oligandrum Biocontrol)" },
+        { key: "vitasigna", label: "Vitasigna (Multimodal Clinical Pastes)" }
+      ];
+      picker.innerHTML = groups.map(function (g) {
+        var opts = (appData.products || [])
+          .filter(function (p) { return p.brandKey === g.key; })
+          .map(function (p) {
+            return '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + '</option>';
+          }).join("");
+        return '<optgroup label="' + escapeHtml(g.label) + '">' + opts + '</optgroup>';
       }).join("");
     }
 
+    syncSpeciesAndWeightUI();
     renderRxSelectedChips();
     renderRxTable();
   }
@@ -781,6 +946,7 @@
       if (!prod) return "";
       return (
         '<span class="rx-chip">' +
+          '<img src="' + escapeHtml(safeImageSrc(prod.image)) + '" alt="" class="rx-chip-thumb" onerror="this.style.display=\'none\'" />' +
           '<span>' + escapeHtml(prod.name) + '</span>' +
           '<button type="button" onclick="removeRxProduct(\'' + escapeHtml(pid) + '\')" title="Remove">✕</button>' +
         '</span>'
@@ -814,6 +980,20 @@
 
     syncRxPrintHeader();
 
+    var liveSummary = byId("rx-live-summary");
+    if (liveSummary) {
+      var stageEl = byId("rx-species");
+      var stageTxt = stageEl && stageEl.selectedOptions && stageEl.selectedOptions[0]
+        ? stageEl.selectedOptions[0].text
+        : stage;
+      liveSummary.innerHTML =
+        '<div class="live-summary-left">' +
+          '<span class="live-dot"></span>' +
+          '<span>Calculated for <strong>' + escapeHtml(stageTxt) + ' · ' + escapeHtml(weight) + ' kg</strong></span>' +
+        '</div>' +
+        '<span class="live-count-pill">' + state.rxIds.length + (state.rxIds.length === 1 ? ' formulation active' : ' formulations active') + '</span>';
+    }
+
     if (noteBanner) {
       if (state.rxProtocolNote) {
         noteBanner.hidden = false;
@@ -826,7 +1006,7 @@
 
     if (!tbody) return;
     if (!state.rxIds.length) {
-      tbody.innerHTML = '<tr class="rx-empty-row"><td colspan="5" style="text-align:center;color:#64748B;padding:24px;">Add products or select a TCFAH Clinical Protocol to generate patient-specific dosing.</td></tr>';
+      tbody.innerHTML = '<tr class="rx-empty-row"><td colspan="5" style="text-align:center;color:#64748B;padding:26px;">Select a clinical protocol on the left or add individual products to build a calculated Rx plan.</td></tr>';
       return;
     }
 
@@ -835,21 +1015,33 @@
       if (!prod) return "";
       var calc = calculateProductDose(prod, weight, stage);
       var noteHtml = calc.clinicalNote
-        ? '<div style="font-size:0.74rem;color:#9A3412;margin-top:3px;">' + escapeHtml(calc.clinicalNote) + '</div>'
+        ? '<div class="rx-clinical-alert">' + escapeHtml(calc.clinicalNote) + '</div>'
+        : "";
+      var dailySubHtml = calc.dailyTotalText
+        ? '<div class="rx-daily-sub">' + escapeHtml(calc.dailyTotalText) + '</div>'
         : "";
       return (
         '<tr>' +
           '<td data-label="Product">' +
-            '<div>' +
-              '<strong style="cursor:pointer;color:#0C2340;" onclick="openProductModal(\'' + escapeHtml(prod.id) + '\')">' + escapeHtml(prod.name) + '</strong>' +
-              '<div style="font-size:0.75rem;color:#64748B;">' + escapeHtml(prod.packaging || prod.form) + '</div>' +
-              noteHtml +
+            '<div class="rx-prod-cell">' +
+              '<img class="rx-prod-thumb" src="' + escapeHtml(safeImageSrc(prod.image)) + '" alt="' + escapeHtml(prod.name) + '" onclick="openProductModal(\'' + escapeHtml(prod.id) + '\')" onerror="this.src=\'assets/brand/tcfa-logo.png\'" />' +
+              '<div class="rx-prod-info">' +
+                '<div class="rx-prod-top">' +
+                  '<strong class="rx-prod-title" onclick="openProductModal(\'' + escapeHtml(prod.id) + '\')">' + escapeHtml(prod.name) + '</strong>' +
+                  '<span class="partner-badge partner-' + escapeHtml(prod.brandKey) + ' rx-mini-partner">' + escapeHtml(prod.brand) + '</span>' +
+                '</div>' +
+                '<div class="rx-prod-pkg">' + escapeHtml(prod.packaging || prod.form) + '</div>' +
+                noteHtml +
+              '</div>' +
             '</div>' +
           '</td>' +
-          '<td data-label="Single Dose"><span class="rx-dose-highlight">' + escapeHtml(calc.singleDoseText) + '</span></td>' +
-          '<td data-label="Schedule"><span>' + escapeHtml(calc.freqLabel) + '</span></td>' +
+          '<td data-label="Single Dose">' +
+            '<span class="rx-dose-badge">' + escapeHtml(calc.singleDoseText) + '</span>' +
+            dailySubHtml +
+          '</td>' +
+          '<td data-label="Schedule & Route">' + renderScheduleBadgeHtml(calc) + '</td>' +
           '<td data-label="Pack Supply">' + renderPackSupplyHtml(calc) + '</td>' +
-          '<td data-label="Action" class="no-print"><button class="btn btn-sm btn-ghost" onclick="removeRxProduct(\'' + escapeHtml(prod.id) + '\')" title="Remove">✕ Remove</button></td>' +
+          '<td data-label="Action" class="no-print"><button class="rx-remove-icon-btn" onclick="removeRxProduct(\'' + escapeHtml(prod.id) + '\')" title="Remove from Rx" aria-label="Remove product">✕</button></td>' +
         '</tr>'
       );
     }).join("");
@@ -885,6 +1077,7 @@
     }
 
     renderProtocolsView();
+    syncSpeciesAndWeightUI();
     renderProductGrid();
     showToast("Loaded protocol: " + proto.title);
   }
@@ -914,12 +1107,14 @@
       showToast("Removed from Rx Dosing");
     }
     renderProtocolsView();
+    syncSpeciesAndWeightUI();
     renderProductGrid();
   }
 
   function removeRxProduct(pid) {
     state.rxIds = state.rxIds.filter(function (id) { return id !== pid; });
     renderProtocolsView();
+    syncSpeciesAndWeightUI();
     renderProductGrid();
   }
 
@@ -928,6 +1123,7 @@
     state.rxProtocolTitle = null;
     state.rxProtocolNote = null;
     renderProtocolsView();
+    syncSpeciesAndWeightUI();
     renderProductGrid();
     showToast("Cleared Rx list");
   }
@@ -1287,10 +1483,13 @@
 
   function renderModalCalcResultHtml(res) {
     return (
-      '<div><strong>Single Dose:</strong> <span class="rx-dose-highlight">' + escapeHtml(res.singleDoseText) + '</span></div>' +
-      '<div style="margin-top:4px;"><strong>Schedule:</strong> ' + escapeHtml(res.freqLabel) + '</div>' +
-      '<div style="margin-top:4px;"><strong>Pack Supply:</strong> ' + renderPackSupplyHtml(res) + '</div>' +
-      (res.clinicalNote ? '<div style="margin-top:5px;font-size:0.77rem;color:#9A3412;font-weight:600;">' + escapeHtml(res.clinicalNote) + '</div>' : '')
+      '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+        '<div><strong>Single Dose:</strong> <span class="rx-dose-badge" style="margin-left:4px;">' + escapeHtml(res.singleDoseText) + '</span></div>' +
+        (res.dailyTotalText ? '<span class="rx-daily-sub" style="margin:0;">' + escapeHtml(res.dailyTotalText) + '</span>' : '') +
+      '</div>' +
+      '<div style="margin-top:6px;"><strong>Schedule:</strong><div style="margin-top:3px;">' + renderScheduleBadgeHtml(res) + '</div></div>' +
+      '<div style="margin-top:6px;"><strong>Pack Supply:</strong><div style="margin-top:3px;">' + renderPackSupplyHtml(res) + '</div></div>' +
+      (res.clinicalNote ? '<div class="rx-clinical-alert" style="margin-top:6px;">' + escapeHtml(res.clinicalNote) + '</div>' : '')
     );
   }
 
@@ -1431,10 +1630,26 @@
     var rxPatient = byId("rx-patient");
     var rxSpecies = byId("rx-species");
     var rxWeight = byId("rx-weight");
+    var rxSlider = byId("rx-weight-slider");
     if (rxClinic) rxClinic.addEventListener("input", syncRxPrintHeader);
     if (rxPatient) rxPatient.addEventListener("input", syncRxPrintHeader);
-    if (rxSpecies) rxSpecies.addEventListener("change", renderRxTable);
-    if (rxWeight) rxWeight.addEventListener("input", renderRxTable);
+    if (rxSpecies) rxSpecies.addEventListener("change", function () { selectRxSpecies(rxSpecies.value); });
+    if (rxWeight) {
+      rxWeight.addEventListener("input", function () {
+        if (rxSlider && rxWeight.value) {
+          var maxS = Number(rxSlider.max) || 12;
+          if (Number(rxWeight.value) > maxS) rxSlider.max = rxWeight.value;
+          rxSlider.value = rxWeight.value;
+        }
+        renderWeightPresets(rxSpecies ? rxSpecies.value : "cat_adult");
+        renderRxTable();
+      });
+    }
+    if (rxSlider) {
+      rxSlider.addEventListener("input", function () {
+        setRxWeight(rxSlider.value);
+      });
+    }
 
     var productModal = byId("product-modal");
     if (productModal) {
@@ -1513,6 +1728,9 @@
   window.removeRxProduct = removeRxProduct;
   window.clearRxList = clearRxList;
   window.copyRxSummary = copyRxSummary;
+  window.selectRxSpecies = selectRxSpecies;
+  window.setRxWeight = setRxWeight;
+  window.stepRxWeight = stepRxWeight;
   window.printCurrentView = printCurrentView;
   window.TCFAH_CALC = calculateProductDose;
 

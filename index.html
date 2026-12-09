@@ -151,102 +151,173 @@
 
     <!-- ==================== VIEW 3: PROTOCOLS & RX DOSING BUILDER ==================== -->
     <section id="tab-protocols" class="tab-panel">
-      <div class="section-header-bar no-print">
-        <div>
-          <span class="hero-eyebrow dark">Point-of-Care Veterinary Decision Tool</span>
-          <h2>Clinical Protocols &amp; Patient Weight Dosage Calculator</h2>
-          <p class="section-sub">Load an evidence-based TCFAH combination protocol or select individual products below, enter the patient's weight, and generate an instant client/clinic dosing sheet ready for print or WhatsApp sharing.</p>
+      <div class="rx-studio-hero no-print">
+        <div class="rx-studio-hero-copy">
+          <span class="hero-eyebrow">Point-of-Care Veterinary Decision Studio</span>
+          <h2>Clinical Protocols &amp; Smart Rx Dosage Builder</h2>
+          <p>Select an evidence-based TCFAH therapeutic protocol or build a custom formulation plan, dial in patient weight, and generate an instant clinic-ready prescription sheet with dual 30 ml / 150 ml supply calculations.</p>
+        </div>
+        <div class="rx-studio-kpis">
+          <div class="rx-kpi-pill"><strong>8</strong><span>Clinical Protocols</span></div>
+          <div class="rx-kpi-pill"><strong>23</strong><span>Formulations</span></div>
+          <div class="rx-kpi-pill"><strong>30 / 150 ml</strong><span>Dual Pack Math</span></div>
         </div>
       </div>
 
       <div class="protocols-layout">
         <div class="protocols-left no-print">
           <div class="card-surface p-24">
-            <h3 class="block-title">1 · TCFAH Indication Protocol Bundles</h3>
-            <p class="muted-text mb-16">Click any protocol to populate its recommended products into your dosing sheet.</p>
+            <div class="step-heading">
+              <span class="step-num">1</span>
+              <div>
+                <h3 class="block-title">TCFAH Indication Protocol Bundles</h3>
+                <p class="muted-text" style="margin:0;">Tap any clinical syndrome to load its synergistic protocol into the Rx sheet.</p>
+              </div>
+            </div>
             <div id="protocol-bundles-list" class="protocol-bundles-grid">
               <!-- Populated by app.js -->
             </div>
           </div>
 
           <div class="card-surface p-24 mt-20">
-            <h3 class="block-title">2 · Select / Add Products to Rx List</h3>
+            <div class="step-heading">
+              <span class="step-num">2</span>
+              <div>
+                <h3 class="block-title">Custom Formulation Picker</h3>
+                <p class="muted-text" style="margin:0;">Add individual products alongside or independent of protocol bundles.</p>
+              </div>
+            </div>
             <div class="rx-picker-row">
-              <select id="rx-product-select">
+              <select id="rx-product-select" aria-label="Select formulation to add">
                 <!-- Populated by app.js -->
               </select>
               <button class="btn btn-primary" onclick="addSelectedProductToRx()">+ Add to Rx</button>
-              <button class="btn btn-ghost" onclick="clearRxList()">Clear All</button>
+              <button class="btn btn-ghost" onclick="clearRxList()">Clear</button>
             </div>
             <div id="rx-selected-chips" class="rx-selected-chips"></div>
           </div>
         </div>
 
         <div class="protocols-right">
-          <div class="card-surface p-24 printable-rx">
-            <div class="rx-sheet-header">
+          <div class="card-surface printable-rx">
+            <div class="rx-sheet-masthead">
               <div class="rx-brand-mini">
-                <img src="assets/brand/tcfa-logo.png" alt="TCFAH" />
+                <div class="rx-logo-frame">
+                  <img src="assets/brand/tcfa-logo.png" alt="TCFAH" />
+                </div>
+                <div class="rx-symbol-badge" aria-hidden="true">℞</div>
                 <div>
                   <strong>THE CONCEPTORS FOR ANIMAL HEALTH</strong>
                   <span>Veterinary Clinical Dosing &amp; Protocol Plan</span>
                 </div>
               </div>
               <div class="rx-actions no-print">
-                <button class="btn btn-sm btn-secondary" onclick="copyRxSummary()">📋 Copy / WhatsApp</button>
-                <button class="btn btn-sm btn-primary" onclick="printCurrentView('rx')">🖨️ Print Sheet</button>
+                <button class="btn btn-sm rx-btn-whatsapp" onclick="copyRxSummary()">📋 Copy / WhatsApp</button>
+                <button class="btn btn-sm rx-btn-print" onclick="printCurrentView('rx')">🖨️ Print Rx Sheet</button>
               </div>
             </div>
 
-            <div id="rx-print-patient-bar" class="rx-print-patient-bar print-only"></div>
+            <div class="rx-sheet-body">
+              <div id="rx-print-patient-bar" class="rx-print-patient-bar print-only"></div>
 
-            <div class="patient-form-grid no-print">
-              <label>
-                <span>Veterinarian / Clinic Name</span>
-                <input type="text" id="rx-clinic" placeholder="e.g., Dr. Sarah · Dubai Vet Clinic" />
-              </label>
-              <label>
-                <span>Patient Name</span>
-                <input type="text" id="rx-patient" placeholder="e.g., Simba" />
-              </label>
-              <label>
-                <span>Species / Life Stage</span>
-                <select id="rx-species">
+              <div class="rx-patient-studio no-print">
+                <div class="patient-meta-row">
+                  <label class="studio-field">
+                    <span>Veterinarian / Clinic Name</span>
+                    <input type="text" id="rx-clinic" placeholder="e.g., Dr. Sarah · Dubai Vet Clinic" />
+                  </label>
+                  <label class="studio-field">
+                    <span>Patient Name / ID</span>
+                    <input type="text" id="rx-patient" placeholder="e.g., Simba" />
+                  </label>
+                </div>
+
+                <div class="studio-section-label">Species &amp; Life Stage</div>
+                <div id="rx-species-tiles" class="species-tile-grid" role="group" aria-label="Species and Life Stage">
+                  <button type="button" class="species-tile active" data-stage="cat_adult" onclick="selectRxSpecies('cat_adult')">
+                    <span class="st-emoji">🐈</span>
+                    <span class="st-name">Adult Cat</span>
+                    <span class="st-sub">&gt;6 mo</span>
+                  </button>
+                  <button type="button" class="species-tile" data-stage="kitten" onclick="selectRxSpecies('kitten')">
+                    <span class="st-emoji">🐱</span>
+                    <span class="st-name">Kitten</span>
+                    <span class="st-sub">&lt;6 mo</span>
+                  </button>
+                  <button type="button" class="species-tile" data-stage="dog_adult" onclick="selectRxSpecies('dog_adult')">
+                    <span class="st-emoji">🐕</span>
+                    <span class="st-name">Dog / Puppy</span>
+                    <span class="st-sub">All breeds</span>
+                  </button>
+                  <button type="button" class="species-tile" data-stage="falcon" onclick="selectRxSpecies('falcon')">
+                    <span class="st-emoji">🦅</span>
+                    <span class="st-name">Falcon</span>
+                    <span class="st-sub">Hunting bird</span>
+                  </button>
+                  <button type="button" class="species-tile" data-stage="avian" onclick="selectRxSpecies('avian')">
+                    <span class="st-emoji">🦜</span>
+                    <span class="st-name">Cage Bird</span>
+                    <span class="st-sub">Aviary</span>
+                  </button>
+                </div>
+                <select id="rx-species" class="sr-only" aria-label="Species / Life Stage">
                   <option value="cat_adult">Adult Cat (&gt;6 months)</option>
                   <option value="kitten">Kitten (&lt;6 months)</option>
                   <option value="dog_adult">Dog / Puppy</option>
                   <option value="falcon">Falcon / Hunting Bird</option>
                   <option value="avian">Cage / Aviary Bird</option>
                 </select>
-              </label>
-              <label>
-                <span>Body Weight (kg)</span>
-                <input type="number" id="rx-weight" value="4" min="0.2" max="90" step="0.1" />
-              </label>
+
+                <div class="weight-control-box">
+                  <div class="weight-top-row">
+                    <div>
+                      <span class="studio-section-label" style="margin-bottom:2px;">Patient Body Weight</span>
+                      <div class="weight-sub-hint">Adjust slider, tap preset, or enter exact weight</div>
+                    </div>
+                    <div class="weight-stepper">
+                      <button type="button" class="step-btn" onclick="stepRxWeight(-0.5)" aria-label="Decrease weight">−</button>
+                      <div class="weight-input-wrap">
+                        <input type="number" id="rx-weight" value="4" min="0.1" max="90" step="0.1" aria-label="Body Weight in kg" />
+                        <span class="weight-unit">kg</span>
+                      </div>
+                      <button type="button" class="step-btn" onclick="stepRxWeight(0.5)" aria-label="Increase weight">+</button>
+                    </div>
+                  </div>
+                  <input type="range" id="rx-weight-slider" class="weight-slider" value="4" min="1" max="12" step="0.5" aria-label="Weight slider" />
+                  <div id="rx-weight-presets" class="weight-preset-row"></div>
+                </div>
+              </div>
+
+              <div id="rx-live-summary" class="rx-live-summary no-print"></div>
+
+              <div id="rx-protocol-note-banner" class="rx-protocol-note" hidden></div>
+
+              <div class="rx-table-wrap">
+                <table class="rx-table" id="rx-table">
+                  <thead>
+                    <tr>
+                      <th>Product &amp; Format</th>
+                      <th>Single Dose</th>
+                      <th>Schedule &amp; Route</th>
+                      <th>Pack Supply</th>
+                      <th class="no-print"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="rx-table-body">
+                    <!-- Populated by app.js -->
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="rx-signoff-bar">
+                <div><span>Attending Veterinarian Signature / Stamp:</span> <em class="sign-line"></em></div>
+                <div><span>Portal Reference:</span> <strong>www.vetsconcept.com</strong></div>
+              </div>
+
+              <p class="rx-disclaimer">
+                * Calculations follow official manufacturer veterinary reference labels (Catalysis, B.A.R.D, Vitasigna). Adjust clinical duration and frequency per attending veterinarian assessment.
+              </p>
             </div>
-
-            <div id="rx-protocol-note-banner" class="rx-protocol-note" hidden></div>
-
-            <div class="rx-table-wrap">
-              <table class="rx-table" id="rx-table">
-                <thead>
-                  <tr>
-                    <th>Product &amp; Format</th>
-                    <th>Calculated Single Dose</th>
-                    <th>Frequency &amp; Route</th>
-                    <th>Pack Supply</th>
-                    <th class="no-print"></th>
-                  </tr>
-                </thead>
-                <tbody id="rx-table-body">
-                  <!-- Populated by app.js -->
-                </tbody>
-              </table>
-            </div>
-
-            <p class="rx-disclaimer">
-              * Calculations follow official manufacturer veterinary reference labels (Catalysis, B.A.R.D, Vitasigna). Adjust clinical duration and frequency per attending veterinarian assessment.
-            </p>
           </div>
         </div>
       </div>
