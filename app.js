@@ -1022,7 +1022,7 @@
         : "";
       return (
         '<tr>' +
-          '<td data-label="Product">' +
+          '<td class="rx-td-product" data-label="Product">' +
             '<div class="rx-prod-cell">' +
               '<img class="rx-prod-thumb" src="' + escapeHtml(safeImageSrc(prod.image)) + '" alt="' + escapeHtml(prod.name) + '" onclick="openProductModal(\'' + escapeHtml(prod.id) + '\')" onerror="this.src=\'assets/brand/tcfa-logo.png\'" />' +
               '<div class="rx-prod-info">' +
@@ -1035,13 +1035,10 @@
               '</div>' +
             '</div>' +
           '</td>' +
-          '<td data-label="Single Dose">' +
-            '<span class="rx-dose-badge">' + escapeHtml(calc.singleDoseText) + '</span>' +
-            dailySubHtml +
-          '</td>' +
-          '<td data-label="Schedule & Route">' + renderScheduleBadgeHtml(calc) + '</td>' +
-          '<td data-label="Pack Supply">' + renderPackSupplyHtml(calc) + '</td>' +
-          '<td data-label="Action" class="no-print"><button class="rx-remove-icon-btn" onclick="removeRxProduct(\'' + escapeHtml(prod.id) + '\')" title="Remove from Rx" aria-label="Remove product">✕</button></td>' +
+          '<td class="rx-td-dose" data-label="Single Dose"><div class="rx-td-val"><span class="rx-dose-badge">' + escapeHtml(calc.singleDoseText) + '</span>' + dailySubHtml + '</div></td>' +
+          '<td class="rx-td-schedule" data-label="Schedule & Route"><div class="rx-td-val">' + renderScheduleBadgeHtml(calc) + '</div></td>' +
+          '<td class="rx-td-supply" data-label="Pack Supply"><div class="rx-td-val">' + renderPackSupplyHtml(calc) + '</div></td>' +
+          '<td class="rx-td-action no-print" data-label="Action"><button class="rx-remove-icon-btn" onclick="removeRxProduct(\'' + escapeHtml(prod.id) + '\')" title="Remove from Rx" aria-label="Remove product">✕</button></td>' +
         '</tr>'
       );
     }).join("");
