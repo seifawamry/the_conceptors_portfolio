@@ -326,29 +326,65 @@
     }
 
     var packDaysText = "Multi-use pack";
-    if (packSize > 0 && dailyConsumption > 0 && (!packUnit || packUnit === unitForPack || unitForPack.indexOf(packUnit) === 0 || packUnit.indexOf(unitForPack) === 0)) {
-      var days = Math.floor(packSize / dailyConsumption);
-      if (days >= 1) {
-        packDaysText = "~" + days + (days === 1 ? " day" : " days") + " (" + packSize + " " + packUnit + ")";
+    var packBreakdown = [];
+    var sizes = Array.isArray(product.packSizes) && product.packSizes.length
+      ? product.packSizes
+      : (packSize > 0 ? [packSize] : []);
+    var unitMatches = !packUnit || packUnit === unitForPack || unitForPack.indexOf(packUnit) === 0 || packUnit.indexOf(unitForPack) === 0;
+
+    if (sizes.length > 0 && dailyConsumption > 0 && unitMatches) {
+      if (sizes.length > 1) {
+        packBreakdown = sizes.map(function (sz) {
+          var d = Math.floor(sz / dailyConsumption);
+          var dTxt = d >= 1 ? ("~" + d + (d === 1 ? " day" : " days")) : "<1 day";
+          return { sizeLabel: sz + (packUnit ? " " + packUnit : ""), daysText: dTxt };
+        });
+        packDaysText = packBreakdown.map(function (b) { return b.sizeLabel + ": " + b.daysText; }).join(" | ");
       } else {
-        packDaysText = "<1 day (" + packSize + " " + packUnit + ")";
+        var singleSz = sizes[0];
+        var days = Math.floor(singleSz / dailyConsumption);
+        if (days >= 1) {
+          packDaysText = "~" + days + (days === 1 ? " day" : " days") + " (" + singleSz + (packUnit ? " " + packUnit : "") + ")";
+        } else {
+          packDaysText = "<1 day (" + singleSz + (packUnit ? " " + packUnit : "") + ")";
+        }
       }
-    } else if (packSize > 0 && packUnit) {
-      packDaysText = packSize + " " + packUnit + " pack";
+    } else if (sizes.length > 0 && packUnit) {
+      packDaysText = sizes.join(" / ") + " " + packUnit + " pack";
     }
 
     if (calc.type === "phyto_weight" && packSize > 0 && dailyConsumption > 0) {
       var daysBid = Math.floor(packSize / dailyConsumption);
       var daysSid = Math.floor(packSize / (dailyConsumption / 2));
-      packDaysText = "~" + daysBid + "d BID / ~" + daysSid + "d SID";
+      packDaysText = "~" + daysBid + "d BID / ~" + daysSid + "d SID (" + packSize + " " + packUnit + ")";
+      packBreakdown = [];
     }
 
     return {
       singleDoseText: singleDoseText,
       freqLabel: freqLabel,
       packDaysText: packDaysText,
+      packBreakdown: packBreakdown,
       clinicalNote: clinicalNote
     };
+  }
+
+  function renderPackSupplyHtml(calc) {
+    if (calc.packBreakdown && calc.packBreakdown.length > 1) {
+      return (
+        '<div class="pack-supply-list">' +
+          calc.packBreakdown.map(function (b) {
+            return (
+              '<div class="pack-supply-item">' +
+                '<span class="pack-size-tag">' + escapeHtml(b.sizeLabel) + '</span>' +
+                '<span class="pack-days-val">' + escapeHtml(b.daysText) + '</span>' +
+              '</div>'
+            );
+          }).join("") +
+        '</div>'
+      );
+    }
+    return '<span>' + escapeHtml(calc.packDaysText) + '</span>';
   }
 
   /* -------------------- NAVIGATION & MODE -------------------- */
@@ -752,11 +788,31 @@
     }).join("");
   }
 
+  function syncRxPrintHeader() {
+    var bar = byId("rx-print-patient-bar");
+    if (!bar) return;
+    var clinic = byId("rx-clinic") && byId("rx-clinic").value ? byId("rx-clinic").value.trim() : "Attending Veterinarian";
+    var patient = byId("rx-patient") && byId("rx-patient").value ? byId("rx-patient").value.trim() : "—";
+    var speciesEl = byId("rx-species");
+    var stageLabel = speciesEl && speciesEl.selectedOptions && speciesEl.selectedOptions[0]
+      ? speciesEl.selectedOptions[0].text
+      : (speciesEl ? speciesEl.value : "Adult Cat");
+    var weight = byId("rx-weight") && byId("rx-weight").value ? byId("rx-weight").value : "4";
+    var dateStr = new Date().toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" });
+    bar.innerHTML =
+      '<div><strong>Clinic / Vet:</strong> ' + escapeHtml(clinic) + '</div>' +
+      '<div><strong>Patient:</strong> ' + escapeHtml(patient) + '</div>' +
+      '<div><strong>Species / Weight:</strong> ' + escapeHtml(stageLabel) + ' · ' + escapeHtml(weight) + ' kg</div>' +
+      '<div><strong>Date:</strong> ' + escapeHtml(dateStr) + '</div>';
+  }
+
   function renderRxTable() {
     var tbody = byId("rx-table-body");
     var noteBanner = byId("rx-protocol-note-banner");
     var stage = byId("rx-species") ? byId("rx-species").value : "cat_adult";
     var weight = byId("rx-weight") ? Number(byId("rx-weight").value) || 4 : 4;
+
+    syncRxPrintHeader();
 
     if (noteBanner) {
       if (state.rxProtocolNote) {
@@ -792,7 +848,7 @@
           '</td>' +
           '<td data-label="Single Dose"><span class="rx-dose-highlight">' + escapeHtml(calc.singleDoseText) + '</span></td>' +
           '<td data-label="Schedule"><span>' + escapeHtml(calc.freqLabel) + '</span></td>' +
-          '<td data-label="1-Pack Supply"><span>' + escapeHtml(calc.packDaysText) + '</span></td>' +
+          '<td data-label="Pack Supply">' + renderPackSupplyHtml(calc) + '</td>' +
           '<td data-label="Action" class="no-print"><button class="btn btn-sm btn-ghost" onclick="removeRxProduct(\'' + escapeHtml(prod.id) + '\')" title="Remove">✕ Remove</button></td>' +
         '</tr>'
       );
@@ -958,7 +1014,6 @@
     if (!container) return;
 
     var co = appData.company || {};
-    var footprint = co.uaeFootprint || { summary: "", regions: [] };
 
     var servicesHtml = (co.services || []).map(function (srv) {
       return (
@@ -966,18 +1021,6 @@
           '<div style="font-size:1.5rem;margin-bottom:6px;">' + getServiceIcon(srv.icon) + '</div>' +
           '<h3>' + escapeHtml(srv.title) + '</h3>' +
           '<p>' + escapeHtml(srv.desc) + '</p>' +
-        '</div>'
-      );
-    }).join("");
-
-    var barsHtml = (footprint.regions || []).map(function (reg) {
-      return (
-        '<div>' +
-          '<div class="bar-row-label">' +
-            '<span>' + escapeHtml(reg.region) + ' (' + escapeHtml(reg.clinicsCount) + ' core clinics · ' + escapeHtml(reg.accountsCount) + ' accounts · ' + escapeHtml(reg.pharmaciesCount) + ' pharmacies)</span>' +
-            '<span>' + escapeHtml(reg.clinicsShare) + '%</span>' +
-          '</div>' +
-          '<div class="bar-track"><div class="bar-fill" style="width:' + Math.min(100, Number(reg.clinicsShare) || 0) + '%;"></div></div>' +
         '</div>'
       );
     }).join("");
@@ -1062,12 +1105,6 @@
 
       '<div class="section-header-bar"><div><h2>What We Deliver to UAE Veterinary Practices</h2></div></div>' +
       '<div class="about-grid-4">' + servicesHtml + '</div>' +
-
-      '<section class="card-surface p-24 mb-16" style="margin-bottom:24px;">' +
-        '<h3 style="margin:0 0 6px;color:#0C2340;">UAE Veterinary Footprint &amp; Distribution Network</h3>' +
-        '<p class="muted-text" style="margin:0 0 12px;">' + escapeHtml(footprint.summary) + '</p>' +
-        '<div class="footprint-bars">' + barsHtml + '</div>' +
-      '</section>' +
 
       '<div class="section-header-bar"><div><h2>Core Scientific Technologies Across Our Portfolio</h2><p class="section-sub">Peer-reviewed mechanisms that differentiate TCFAH formulations in daily practice.</p></div></div>' +
       '<div class="science-pillars-grid">' + pillarsHtml + '</div>' +
@@ -1155,7 +1192,8 @@
           '</div>' +
           '<div class="mono-calc-box">' +
             '<h4>⚖️ Instant Weight Dose Calculator</h4>' +
-            '<div class="mono-calc-inputs">' +
+            '<div id="mono-calc-print-meta" class="mono-calc-print-meta print-only"></div>' +
+            '<div class="mono-calc-inputs no-print">' +
               '<select id="mono-calc-stage" onchange="updateModalCalc(\'' + pid + '\')">' +
                 '<option value="cat_adult"' + (defaultStage === "cat_adult" ? " selected" : "") + '>Adult Cat</option>' +
                 '<option value="kitten"' + (defaultStage === "kitten" ? " selected" : "") + '>Kitten</option>' +
@@ -1225,21 +1263,33 @@
               (isInRx ? '✓ On Rx Builder Sheet' : '+ Add to Protocols & Rx Sheet') +
             '</button>' +
             '<button class="btn btn-secondary" onclick="copyProductMonograph(\'' + pid + '\')">📋 Copy Monograph Summary</button>' +
-            '<button class="btn btn-ghost" onclick="window.print()">🖨️ Print</button>' +
+            '<button class="btn btn-ghost" onclick="printCurrentView(\'modal\')">🖨️ Print</button>' +
             (extUrl ? '<a href="' + escapeHtml(extUrl) + '" target="_blank" rel="noopener" class="btn btn-ghost">🌐 vetsconcept.com</a>' : '') +
           '</div>' +
         '</div>' +
       '</div>';
 
     modal.hidden = false;
+    syncModalPrintMeta();
     body.scrollTop = 0;
+  }
+
+  function syncModalPrintMeta() {
+    var meta = byId("mono-calc-print-meta");
+    if (!meta) return;
+    var stageEl = byId("mono-calc-stage");
+    var stageTxt = stageEl && stageEl.selectedOptions && stageEl.selectedOptions[0]
+      ? stageEl.selectedOptions[0].text
+      : (stageEl ? stageEl.value : "");
+    var weightVal = byId("mono-calc-weight") ? byId("mono-calc-weight").value : "";
+    meta.textContent = "Patient Basis: " + stageTxt + " · " + weightVal + " kg";
   }
 
   function renderModalCalcResultHtml(res) {
     return (
       '<div><strong>Single Dose:</strong> <span class="rx-dose-highlight">' + escapeHtml(res.singleDoseText) + '</span></div>' +
       '<div style="margin-top:4px;"><strong>Schedule:</strong> ' + escapeHtml(res.freqLabel) + '</div>' +
-      '<div style="margin-top:4px;"><strong>1-Pack Supply:</strong> ' + escapeHtml(res.packDaysText) + '</div>' +
+      '<div style="margin-top:4px;"><strong>Pack Supply:</strong> ' + renderPackSupplyHtml(res) + '</div>' +
       (res.clinicalNote ? '<div style="margin-top:5px;font-size:0.77rem;color:#9A3412;font-weight:600;">' + escapeHtml(res.clinicalNote) + '</div>' : '')
     );
   }
@@ -1252,6 +1302,7 @@
     var res = calculateProductDose(p, weight, stage);
     var out = byId("mono-calc-result");
     if (out) out.innerHTML = renderModalCalcResultHtml(res);
+    syncModalPrintMeta();
   }
 
   function copyProductMonograph(productId) {
@@ -1376,8 +1427,12 @@
       });
     }
 
+    var rxClinic = byId("rx-clinic");
+    var rxPatient = byId("rx-patient");
     var rxSpecies = byId("rx-species");
     var rxWeight = byId("rx-weight");
+    if (rxClinic) rxClinic.addEventListener("input", syncRxPrintHeader);
+    if (rxPatient) rxPatient.addEventListener("input", syncRxPrintHeader);
     if (rxSpecies) rxSpecies.addEventListener("change", renderRxTable);
     if (rxWeight) rxWeight.addEventListener("input", renderRxTable);
 
@@ -1395,6 +1450,42 @@
           closeLightbox(null, true);
         }
       });
+    }
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("beforeprint", function () { preparePrintMode(); });
+      window.addEventListener("afterprint", function () { clearPrintMode(); });
+    }
+  }
+
+  function resolvePrintMode(explicitMode) {
+    if (explicitMode) return explicitMode;
+    var modal = byId("product-modal");
+    if (modal && !modal.hidden) return "modal";
+    if (state.activeTab === "protocols") return "rx";
+    return state.activeTab || "compendium";
+  }
+
+  function preparePrintMode(explicitMode) {
+    if (typeof document === "undefined" || !document.body) return;
+    var mode = resolvePrintMode(explicitMode);
+    if (mode === "protocols") mode = "rx";
+    if (mode === "rx") syncRxPrintHeader();
+    if (mode === "modal") syncModalPrintMeta();
+    document.body.setAttribute("data-print-mode", mode);
+    return mode;
+  }
+
+  function clearPrintMode() {
+    if (typeof document !== "undefined" && document.body) {
+      document.body.removeAttribute("data-print-mode");
+    }
+  }
+
+  function printCurrentView(explicitMode) {
+    preparePrintMode(explicitMode);
+    if (typeof window !== "undefined" && window.print) {
+      window.print();
+      setTimeout(clearPrintMode, 1500);
     }
   }
 
@@ -1422,6 +1513,7 @@
   window.removeRxProduct = removeRxProduct;
   window.clearRxList = clearRxList;
   window.copyRxSummary = copyRxSummary;
+  window.printCurrentView = printCurrentView;
   window.TCFAH_CALC = calculateProductDose;
 
   if (typeof document !== "undefined") {

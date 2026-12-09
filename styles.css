@@ -1130,32 +1130,39 @@ button, input, select, textarea { font: inherit; }
   margin-top: 10px;
 }
 
-.footprint-bars {
+.print-only {
+  display: none;
+}
+
+.pack-supply-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 4px;
+  margin-top: 2px;
 }
 
-.bar-row-label {
+.pack-supply-item {
   display: flex;
-  justify-content: space-between;
-  font-size: 0.83rem;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pack-size-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.pack-days-val {
+  font-size: 0.82rem;
   font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.bar-track {
-  height: 10px;
-  background: var(--slate-200);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--navy), var(--emerald));
-  border-radius: 999px;
+  color: var(--navy);
 }
 
 .cases-grid {
@@ -1910,10 +1917,234 @@ button, input, select, textarea { font: inherit; }
 }
 
 @media print {
-  body { background: #fff; padding-bottom: 0 !important; }
-  .no-print, .topbar, .mobile-bottom-nav, .filter-bar, .hero-cta-row, .site-footer { display: none !important; }
-  .container { max-width: 100%; padding: 0; }
-  .card-surface { box-shadow: none; border-color: #cbd5e1; }
-  .modal-backdrop { position: static; background: none; padding: 0; }
-  .modal-sheet { max-height: none; box-shadow: none; }
+  @page {
+    size: A4 portrait;
+    margin: 11mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    padding-bottom: 0 !important;
+    color: #0F172A !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .tab-panel {
+    display: none !important;
+  }
+
+  .tab-panel.active {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .no-print,
+  .topbar,
+  .mobile-bottom-nav,
+  .filter-bar,
+  .hero-cta-row,
+  .site-footer,
+  .binder-top-actions,
+  .card-actions,
+  .mono-footer-actions,
+  .toast,
+  #image-lightbox,
+  .modal-close {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .rx-print-patient-bar.print-only {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 14px;
+    padding: 10px 12px;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+  }
+
+  .mono-calc-print-meta.print-only {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0C2340;
+    margin-bottom: 6px;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .card-surface {
+    box-shadow: none !important;
+    border-color: #CBD5E1 !important;
+  }
+
+  /* Ensure only active print context prints cleanly */
+  body[data-print-mode="modal"] main.container {
+    display: none !important;
+  }
+
+  body[data-print-mode="modal"] #product-modal {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+
+  .modal-backdrop {
+    position: static !important;
+    background: none !important;
+    padding: 0 !important;
+  }
+
+  .modal-sheet {
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .modal-body-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .mono-grid {
+    display: grid !important;
+    grid-template-columns: 220px 1fr !important;
+    gap: 16px !important;
+    align-items: start !important;
+  }
+
+  .mono-img-box,
+  .mono-meta-card,
+  .mono-calc-box,
+  .mono-section,
+  .binder-mini-card,
+  .product-card,
+  .about-card,
+  .science-card,
+  .cases-grid article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Rx Sheet Print */
+  body[data-print-mode="rx"] #tab-protocols > .section-header-bar,
+  body[data-print-mode="rx"] #tab-protocols .protocols-left {
+    display: none !important;
+  }
+
+  .protocols-layout {
+    display: block !important;
+  }
+
+  .printable-rx {
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    padding: 16px !important;
+  }
+
+  /* Binder Print */
+  .binder-page-sheet {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    padding: 14px !important;
+    margin-bottom: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .binder-page-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .binder-cards-2col {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+  }
+
+  .binder-cards-3col {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  /* Force crisp tabular formatting in print regardless of viewport width */
+  .rx-table,
+  .mono-comp-table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .rx-table thead,
+  .mono-comp-table thead {
+    display: table-header-group !important;
+  }
+
+  .rx-table tbody,
+  .mono-comp-table tbody {
+    display: table-row-group !important;
+  }
+
+  .rx-table tr,
+  .mono-comp-table tr {
+    display: table-row !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .rx-table th:not(.no-print),
+  .rx-table td:not(.no-print),
+  .mono-comp-table th:not(.no-print),
+  .mono-comp-table td:not(.no-print) {
+    display: table-cell !important;
+    text-align: left !important;
+    vertical-align: top !important;
+    padding: 7px 8px !important;
+    border-bottom: 1px solid #CBD5E1 !important;
+  }
+
+  .rx-table .no-print,
+  .mono-comp-table .no-print {
+    display: none !important;
+  }
+
+  .rx-table td::before,
+  .mono-comp-table td::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
 }

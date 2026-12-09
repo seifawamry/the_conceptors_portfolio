@@ -138,9 +138,9 @@
           <h2>2027 UAE Veterinary Product Binder (Pages 1–3)</h2>
           <p class="section-sub">Interactive digital reconstruction of the official 3-page TCFAH UAE Product Binder—clicking any product opens its full clinical monograph, weight calculator, and marketing message. Includes finalized 2027 clinical messaging (replacing draft placeholders).</p>
         </div>
-        <div class="binder-top-actions">
+        <div class="binder-top-actions no-print">
           <a href="Product%20Binder.pdf" target="_blank" rel="noopener" class="btn btn-secondary">📄 Open Original PDF Binder</a>
-          <button class="btn btn-primary" onclick="window.print()">🖨️ Print Digital Compendium</button>
+          <button class="btn btn-primary" onclick="printCurrentView('binder')">🖨️ Print Digital Compendium</button>
         </div>
       </div>
 
@@ -151,7 +151,7 @@
 
     <!-- ==================== VIEW 3: PROTOCOLS & RX DOSING BUILDER ==================== -->
     <section id="tab-protocols" class="tab-panel">
-      <div class="section-header-bar">
+      <div class="section-header-bar no-print">
         <div>
           <span class="hero-eyebrow dark">Point-of-Care Veterinary Decision Tool</span>
           <h2>Clinical Protocols &amp; Patient Weight Dosage Calculator</h2>
@@ -160,7 +160,7 @@
       </div>
 
       <div class="protocols-layout">
-        <div class="protocols-left">
+        <div class="protocols-left no-print">
           <div class="card-surface p-24">
             <h3 class="block-title">1 · TCFAH Indication Protocol Bundles</h3>
             <p class="muted-text mb-16">Click any protocol to populate its recommended products into your dosing sheet.</p>
@@ -194,11 +194,13 @@
               </div>
               <div class="rx-actions no-print">
                 <button class="btn btn-sm btn-secondary" onclick="copyRxSummary()">📋 Copy / WhatsApp</button>
-                <button class="btn btn-sm btn-primary" onclick="window.print()">🖨️ Print Sheet</button>
+                <button class="btn btn-sm btn-primary" onclick="printCurrentView('rx')">🖨️ Print Sheet</button>
               </div>
             </div>
 
-            <div class="patient-form-grid">
+            <div id="rx-print-patient-bar" class="rx-print-patient-bar print-only"></div>
+
+            <div class="patient-form-grid no-print">
               <label>
                 <span>Veterinarian / Clinic Name</span>
                 <input type="text" id="rx-clinic" placeholder="e.g., Dr. Sarah · Dubai Vet Clinic" />
@@ -232,7 +234,7 @@
                     <th>Product &amp; Format</th>
                     <th>Calculated Single Dose</th>
                     <th>Frequency &amp; Route</th>
-                    <th>1-Pack Duration</th>
+                    <th>Pack Supply</th>
                     <th class="no-print"></th>
                   </tr>
                 </thead>
