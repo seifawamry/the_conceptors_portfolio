@@ -27,7 +27,6 @@
   var appData = null;
   var state = {
     activeTab: "compendium",
-    repMode: false,
     filters: {
       search: "",
       scope: "all",
@@ -463,10 +462,9 @@
     renderProductGrid();
   }
 
-  /* -------------------- RENDERING: HERO & COUNTS -------------------- */
+  /* -------------------- RENDERING: COUNTS -------------------- */
 
-  function renderHeroStats() {
-    var grid = byId("hero-stats-grid");
+  function renderPortfolioCounts() {
     var totalCount = appData.products.length;
     var binderCount = appData.products.filter(function (p) { return p.portfolioScope === "binder"; }).length;
     var extCount = totalCount - binderCount;
@@ -477,30 +475,6 @@
     if (allEl) allEl.textContent = String(totalCount);
     if (binderEl) binderEl.textContent = String(binderCount);
     if (extEl) extEl.textContent = String(extCount);
-
-    if (!grid) return;
-
-    var baseStats = (appData.company && appData.company.stats) ? appData.company.stats : [];
-    var cards = baseStats.map(function (st, idx) {
-      if (idx === 1) {
-        return {
-          value: String(totalCount),
-          label: "Clinical Formulations",
-          detail: binderCount + " Binder Core SKUs + " + extCount + " Extended Specialty SKUs"
-        };
-      }
-      return st;
-    });
-
-    grid.innerHTML = cards.map(function (st) {
-      return (
-        '<div class="hero-stat-card">' +
-          '<div class="hero-stat-val">' + escapeHtml(st.value) + '</div>' +
-          '<div class="hero-stat-lbl">' + escapeHtml(st.label) + '</div>' +
-          '<div class="hero-stat-sub">' + escapeHtml(st.detail) + '</div>' +
-        '</div>'
-      );
-    }).join("");
   }
 
   function populateSystemControls() {
@@ -603,10 +577,6 @@
         return '<span class="species-pill">' + escapeHtml(getSpeciesEmoji(sp)) + '</span>';
       }).join("");
 
-      var repHtml = state.repMode && p.repHook
-        ? '<div class="card-rep-callout"><strong>🎯 Rep Clinic Hook:</strong> ' + escapeHtml(p.repHook) + '</div>'
-        : "";
-
       var pid = escapeHtml(p.id);
       return (
         '<article class="product-card">' +
@@ -624,7 +594,6 @@
             '<div class="card-slogan">“' + escapeHtml(p.slogan) + '”</div>' +
             '<p class="card-marketing-snippet">' + escapeHtml(p.marketingMessage) + '</p>' +
             '<div class="card-actives"><strong>Key Actives:</strong> ' + escapeHtml(p.mainIngredientsSummary) + '</div>' +
-            repHtml +
             '<div class="card-dosing-strip"><strong>Dosing:</strong> ' + escapeHtml(p.dosingText) + '</div>' +
             '<div class="card-actions">' +
               '<button class="btn btn-sm btn-primary" onclick="openProductModal(\'' + pid + '\')">Full Monograph</button>' +
@@ -1359,10 +1328,6 @@
       ? '<div class="evidence-callout" style="background:#EFF6FF;color:#1E3A8A;"><strong>📌 Clinic / Custom Note:</strong> ' + escapeHtml(p.customNotes) + '</div>'
       : "";
 
-    var repHtml = state.repMode && p.repHook
-      ? '<div class="card-rep-callout" style="margin-top:12px;"><strong>🎯 Medical Rep 30-Second Clinic Hook:</strong> ' + escapeHtml(p.repHook) + '</div>'
-      : "";
-
     var extUrl = safeExternalUrl(p.url);
     var pid = escapeHtml(p.id);
 
@@ -1420,7 +1385,6 @@
             '<p style="margin:0;font-size:0.88rem;color:#0B6E4F;font-weight:600;">' + escapeHtml(p.scientificTwist) + '</p>' +
           '</div>' +
 
-          repHtml +
           safetyHtml +
           customHtml +
 
@@ -1551,7 +1515,7 @@
   /* -------------------- EVENT BINDING & BOOTSTRAP -------------------- */
 
   function renderAllViews() {
-    renderHeroStats();
+    renderPortfolioCounts();
     renderProductGrid();
     renderBinderView();
     renderProtocolsView();
@@ -1606,20 +1570,6 @@
       sysSel.addEventListener("change", function () {
         state.filters.system = sysSel.value || "all";
         renderProductGrid();
-      });
-    }
-
-    var repToggle = byId("rep-mode-toggle");
-    var modeText = byId("mode-label-text");
-    if (repToggle) {
-      repToggle.addEventListener("change", function () {
-        state.repMode = !!repToggle.checked;
-        if (modeText) modeText.textContent = state.repMode ? "Medical Rep Mode" : "Doctor View";
-        renderProductGrid();
-        if (state.currentModalProductId && byId("product-modal") && !byId("product-modal").hidden) {
-          openProductModal(state.currentModalProductId);
-        }
-        showToast(state.repMode ? "Medical Rep Mode enabled (30s detailing hooks visible)" : "Doctor Clinical View active");
       });
     }
 

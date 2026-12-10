@@ -17,12 +17,6 @@ window.TCFAH_DEFAULT_DATA = {
     logo: "assets/brand/tcfa-logo.png",
     mission:
       "Bridging global veterinary biotechnology and evidence-based clinical nutrition with UAE veterinarians—empowering clinics with multimodal, safe, and high-compliance therapeutics across companion animals and hunting falcons.",
-    stats: [
-      { value: "400+", label: "UAE Veterinary Clinics Served", detail: "79.9% active business via clinics & hospitals" },
-      { value: "23", label: "Clinical Formulations", detail: "19 Binder Core SKUs + 4 Extended Specialty SKUs" },
-      { value: "3", label: "Global Scientific Partners", detail: "Catalysis (ES), B.A.R.D (CZ), Vitasigna (TR)" },
-      { value: "UAE", label: "Dedicated UAE Coverage", detail: "Dubai, Abu Dhabi, Al Ain, Sharjah & Northern Emirates" }
-    ],
     services: [
       {
         title: "In-Licensing & MOHAP Regulatory Affairs",
@@ -42,7 +36,7 @@ window.TCFAH_DEFAULT_DATA = {
       {
         title: "Temperature-Controlled UAE Distribution",
         icon: "truck",
-        desc: "Climate-controlled UAE warehousing (<25 °C storage) serving 400+ UAE veterinary clinics, hospitals, and specialist vet pharmacies."
+        desc: "Climate-controlled UAE warehousing (<25 °C storage) serving UAE veterinary clinics, hospitals, and specialist vet pharmacies."
       }
     ]
   },
@@ -257,8 +251,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Revive Immunity. Restore Vitality.",
       marketingMessage:
         "Broad-spectrum antiviral, immunomodulator, and hepatoprotective oral solution powered by Molecular Activation Technology (MAT). Blocks viral attachment at host lipid rafts, stimulates endogenous interferon, restores appetite, and has demonstrated 51.6% clinical survival even in neurological-stage Canine Distemper.",
-      repHook:
-        "Lead with UNAM's 51.6% survival data in neurological Canine Distemper & TLR-4/lipid-raft viral blockade. Pair with ASBRIP® Pets (+34% recovery boost) on Parvo, Distemper, FIV/FeLV, FIP, and neonatal/vaccination calls.",
       scientificTwist:
         "Activated Glycyrrhizinic acid reduces cholesterol concentration in host cell lipid rafts and inhibits TLR-4 translocation to lipid rafts, blocking viral entry and cytoplasmic replication of DNA & RNA viruses without impairing normal host cell viability.",
       mainIngredientsSummary: "Activated Glycyrrhizinic Acid, L-Arginine, Glucosamine, Malic Acid, Zinc & B-Complex.",
@@ -318,8 +310,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Clear Airways. Reduce Infection.",
       marketingMessage:
         "Fast-acting MAT respiratory solution combining Eucalyptus and Mint essential oils with activated Ascorbic, Malic, and Fumaric acids. Delivers simultaneous respiratory antisepsis, mucolytic expectoration, and smooth bronchodilation in Kennel Cough, feline URI, bronchitis, and pneumonia—boosting recovery by +34% alongside VIUSID® Pets.",
-      repHook:
-        "Position as the non-sedating airway opener for CIRDC (Kennel Cough) & brachycephalic rhinitis. Always co-detail ASBRIP® + VIUSID® for infectious respiratory outbreaks (+34% recovery data).",
       scientificTwist:
         "Synergistic coupling of volatile airway terpenes (1,8-cineole from Eucalyptus & menthol) with MAT-activated organic acids lowers mucus viscosity, restores ciliary beat clearance, and quenches neutrophil ROS inside inflamed bronchi.",
       mainIngredientsSummary: "Activated Eucalyptus Oil, Mint (Mentha), Ascorbic Acid (Vit C), Malic Acid.",
@@ -374,8 +364,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Detox. Restore. Strengthen.",
       marketingMessage:
         "Dual-action systemic detoxification and microbiome restoration solution combining MAT-activated VIUSID® antioxidants (Arginine, Glucosamine, Malic Acid, Zinc, Vit C & B12) with Prebiotics and 12 live Probiotic strains. Drains metabolic toxins from the liver, kidneys, and gut while rapidly rebuilding intestinal flora after antibiotics, NSAIDs, or chemotherapy.",
-      repHook:
-        "Position for EVERY patient finishing an antibiotic, dewormer, steroid, or NSAID course—and chronic dull coat, lethargy, or toxin-burden cases needing triple liver-kidney-gut drainage.",
       scientificTwist:
         "Uniquely bridges the gut–liver–kidney axis: 12 multi-genus probiotic strains reduce gut-derived uremic toxins and endotoxins while MAT-activated Glucosamine & Arginine support hepatic phase II conjugation and renal urea clearance.",
       mainIngredientsSummary: "Prebiotic Base + 12 Probiotic Strains, Activated Arginine, Glucosamine & Malic Acid.",
@@ -429,8 +417,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "For Birds with High Energy Needs — Stronger · Higher · Faster.",
       marketingMessage:
         "Specialized avian & falconry MAT immunomodulator and hepatoprotector engineered for hunting falcons, racing pigeons, parrots, and breeding birds. Prevents viral stress, stabilizes avian hepatocyte membranes against mycotoxins/medications, and boosts fertility, eggshell quality, hatchability, and chick survival.",
-      repHook:
-        "Essential staple for UAE falcon hospitals and breeders: highlight pre-hunting stamina, viral defense (Adenovirus, Pox, Herpes, PMV), liver rescue after azole/anti-protozoal courses, and chick survival.",
       scientificTwist:
         "Tailored for the unique avian immune architecture (Bursa of Fabricius & Harderian gland IgY response), counteracting extreme flight oxidative stress and mycotoxin hepatotoxicity.",
       mainIngredientsSummary: "Activated Glycyrrhizinic Acid, L-Arginine, Glucosamine, Malic Acid, Zinc & Vitamins.",
@@ -486,8 +472,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Clear the Stones. Block Recurrence.",
       marketingMessage:
         "MAT-activated Agropyron repens (Couch Grass) extract engineered to soften, fragment, and flush both Calcium Oxalate and Struvite uroliths within weeks—turning recurrent FLUTD, dysuria, and post-catheterization patients into pain-free urinary flow while preventing stone recurrence.",
-      repHook:
-        "Highlight its unmatched efficacy on Calcium Oxalate stones (which prescription diets alone cannot dissolve!), gentle non-potassium-depleting diuresis, rapid dysuria relief, and post-cystotomy recurrence prevention.",
       scientificTwist:
         "Standard urinary acidifiers fail against Calcium Oxalate and risk acidosis; MAT-activated Agropyrene, Triticin, Mannitol, and Inositol disrupt stone crystal matrices cleanly regardless of stone type while soothing ureteral spasm.",
       mainIngredientsSummary: "Activated Agropyron repens (Couch Grass Extract: Triticin, Mannitol, Inositol, Salicylic Acid).",
@@ -541,8 +525,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Soothe the Gut. Heal from Within.",
       marketingMessage:
         "Comprehensive gastro-esophageal mucosal repair and pro-digestive oral solution combining MAT-activated Aloe Vera, Fennel, L-Glutamine, L-Carnosine, Glycyrrhizinic Acid, and Zinc. Rapidly stops acid reflux, gastritis, vomiting, bloating, and painful colic while actively healing gastric and duodenal ulcers without chronic PPI rebound.",
-      repHook:
-        "Position as the mucosal healer alongside or after omeprazole/NSAIDs—stops bilious morning vomiting, GERD, post-parvo enterocyte sloughing, and gas colic.",
       scientificTwist:
         "Unites Zinc + L-Carnosine mucosal adherence + L-Glutamine enterocyte fuel + Activated Aloe Vera mucopolysaccharides to reconstruct gastric tight junctions rather than merely masking acidity.",
       mainIngredientsSummary: "Activated Aloe Vera, Fennel, L-Glutamine, L-Carnosine, Glycyrrhizinic Acid & Zinc.",
@@ -599,8 +581,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Complementary Cancer Therapy — Reduces Cachexia & Prevents Weight Loss.",
       marketingMessage:
         "MAT-activated oncological support formula built on Green Tea Epigallocatechin-3-gallate (EGCG), Glycyrrhizinic Acid, Cinnamon, Arginine, Cysteine, and targeted trace elements. Downregulates TNF-α / NF-κB cachexia pathways, inhibits VEGF tumor angiogenesis and MMP metastasis, boosts chemotherapy tolerance, and preserves patient body weight and quality of life.",
-      repHook:
-        "Focus on quality of life, chemo-tolerance, and preventing cancer cachexia (which kills many oncology patients faster than the tumor mass). Great surgical adjunct before & after tumor excision.",
       scientificTwist:
         "Published oncology research shows MAT-activated EGCG + Glycyrrhizinic Acid disrupts multiple hallmarks of malignancy—suppressing NF-κB pro-survival signaling, VEGF blood-vessel sprouting, and Ephrin-A1 cell migration simultaneously.",
       mainIngredientsSummary: "Activated Green Tea Extract (EGCG), Glycyrrhizinic Acid, L-Arginine, Glucosamine & Cinnamon.",
@@ -655,8 +635,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Promotes Bone Healing and Decreases Bone Loss.",
       marketingMessage:
         "MAT-activated osteogenic bioregulator combining Lactobacillus acidophilus, Selenium, Calcium, Magnesium, and Vitamins C & E. Neutralizes bone-tissue oxidative stress, suppresses osteoclast resorption, and accelerates post-fracture & orthopedic surgical callus consolidation—with radiographic density improvements visible within 10–21 days.",
-      repHook:
-        "Pitch directly to orthopedic surgeons & trauma clinics: cuts non-union/delayed-union risk after fracture plating, FHO, TPLO, and juvenile metabolic bone disease (NSHP).",
       scientificTwist:
         "Excess ROS at fracture sites activates RANKL-driven osteoclasts that resorb bone. KALSIS® is NOT a crude chalk pill—it uses MAT-activated Selenium & probiotic metabolites to fix dietary calcium into the collagen matrix and swing remodeling toward osteoblasts.",
       mainIngredientsSummary: "Activated Lactobacillus acidophilus, Selenium, Calcium Chloride, Magnesium, Vit C & E.",
@@ -710,8 +688,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Restoring Mobility. Steroid-Free Joint Protection.",
       marketingMessage:
         "Steroid-free, GI- and renal-safe joint analgesic and chondroprotector combining MAT-activated Folic Acid, Chitin Hydrolysate (Chitosan), L-Arginine, and L-Cysteine. Suppresses synovial IL-1β, TNF-α, COX-2, and cartilage-degrading MMPs while stimulating hyaline cartilage regeneration—ideal for lifelong arthritis and feline DJD where chronic NSAIDs carry renal/gastric risk.",
-      repHook:
-        "The safe lifelong mobility partner for senior arthritic dogs & cats that cannot tolerate chronic Meloxicam/prednisolone—reduces synovitis AND regenerates cartilage without gastric ulcers.",
       scientificTwist:
         "MAT-activated Folic Acid exhibits potent anti-inflammatory modulation of synovial macrophages alongside Chitin Hydrolysate chondrocytes stimulation—delivering true symptom relief plus disease-modifying cartilage protection.",
       mainIngredientsSummary: "Activated Folic Acid, Chitin Hydrolysate (Chitosan), Glucosamine, L-Arginine & L-Cysteine.",
@@ -765,8 +741,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Controls Appetite & Regulates Lipid Metabolism.",
       marketingMessage:
         "Multimodal weight-control and hepatic lipid-clearing oral solution featuring activated Slimaluma® (Caralluma fimbriata), Acai Berry, Phaseolamine, L-Carnitine, Inulin, and Choline. Suppresses central begging/appetite, blocks starch digestion by alpha-amylase inhibition, activates brown adipose thermogenesis, and prevents post-neuter fat gain and hepatic steatosis.",
-      repHook:
-        "Every spayed/neutered indoor UAE cat & dog is at risk of obesity, diabetes, and hepatic lipidosis. OBEX® solves begging behavior (Slimaluma) while burning hepatic & visceral fat safely.",
       scientificTwist:
         "Targets 4 obesity pathways at once: hypothalamic satiety (Slimaluma®), intestinal starch blockade (Phaseolamine + Inulin), mitochondrial fatty-acid beta-oxidation (L-Carnitine + Choline), and adipose browning thermogenesis (Acai polyphenols).",
       mainIngredientsSummary: "Activated Slimaluma® (Caralluma), Acai Berry, Phaseolamine, Inulin, L-Carnitine & Choline.",
@@ -822,8 +796,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "For Heart Disorders — Recover Pets' Quality of Life.",
       marketingMessage:
         "MAT-activated cardiovascular bioenergetics and myocardial antioxidant solution uniting Creatine, Taurine, L-Carnitine, Alpha Lipoic Acid, Acai Berry, Magnesium, and B-Complex. Replenishes failing cardiomyocyte ATP reserves, lowers myocardial fibrosis/hypertension, and restores electrolyte balance alongside Pimobendan & Furosemide.",
-      repHook:
-        "Every DCM, MMVD, HCM, or diuretic-treated heart patient suffers cellular ATP starvation & Taurine/Mg loss. KARDIOLI® fuels the tired heart muscle directly and cuts arrhythmia/fatigue risk.",
       scientificTwist:
         "Combines the three essential myocardial ATP engines—Creatine (phosphocreatine buffer), L-Carnitine (long-chain fatty acid mitochondrial fuel, >60% of cardiac energy), and Taurine (sarcomere calcium handling)—with MAT antioxidants.",
       mainIngredientsSummary: "Activated Creatine, Taurine, L-Carnitine, Alpha Lipoic Acid, Acai Berry, Magnesium & B-Complex.",
@@ -879,8 +851,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Cleanse. Defend. Pets Shampoo.",
       marketingMessage:
         "MAT-activated therapeutic veterinary shampoo combining Piroctone Olamine, epidermal Ceramides (NP, AP, EOP), Phytosphingosine, Vitamin E, and soothing Menthol. Eliminates Malassezia yeast, dermatophytes, and Staphylococcus pyoderma while simultaneously reconstructing the skin's depleted ceramide barrier—achieving 100% kerato-seborrheic clearance within 24 days without harsh ketoconazole coat drying.",
-      repHook:
-        "Conventional medicated shampoos strip skin oils and worsen flaking; BLUE CAP® adds Ceramides NP/AP/EOP + Phytosphingosine + cooling Menthol alongside Piroctone Olamine (proven +22% hair diameter & +13% coat thickness vs. Ketoconazole!).",
       scientificTwist:
         "Replaces barrier-stripping azole detergents with MAT-activated Piroctone Olamine paired with skin-identical Ceramides (NP, AP, EOP) and Phytosphingosine 'lipid mortar', stopping seborrhea and itch on Day 1.",
       mainIngredientsSummary: "Activated Piroctone Olamine, Ceramides (NP, AP, EOP), Phytosphingosine, Vit E & Menthol.",
@@ -935,8 +905,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Pythium oligandrum vs. Fungal & Yeast.",
       marketingMessage:
         "Living mycoparasitic effervescent bath and spray solution powered by Pythium oligandrum ('Clever Fungus'). Unlike synthetic azole dips that irritate damaged skin and promote fungal resistance, activated Pythium hyphae actively hunt, penetrate, and enzymatically digest Microsporum canis (ringworm), Trichophyton, and Malassezia yeasts—preserving host microflora and remaining 100% non-toxic even if licked by kittens or pregnant queens.",
-      repHook:
-        "The clinic savior for multi-cat ringworm outbreaks, neonatal kittens, and pregnant queens where oral itraconazole or toxic dips are risky. Activates in 34 °C lukewarm water and keeps working until fungus is gone.",
       scientificTwist:
         "Pythium oligandrum is a cellulose-walled eukaryotic oomycete—not a true fungus—so it feeds on chitin-walled dermatophyte fungi via mycoparasitism and naturally becomes dormant once pathogens are cleared.",
       mainIngredientsSummary: "Pythium oligandrum, Panicum miliaceum, Silica, Sodium Bicarbonate, Citric Acid, Sorbitol, PEG 6000.",
@@ -988,8 +956,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Soothing Relief, Lasting Protection.",
       marketingMessage:
         "Steroid-free biological lipid-restoring oil combining Pythium oligandrum with cold-pressed Olive Oil (Olea europaea), Eucalyptus Oil, and Vitamin E. Halts secondary yeast/fungal flare-ups in eczema and UAE hot-climate dry atopic skin while repairing transepidermal water loss (TEWL) without skin thinning.",
-      repHook:
-        "Steroid creams thin fragile feline/canine skin and trigger rebound flares. Dermasin Oil calms eczema and allergic patches naturally, locks in moisture in air-conditioned/desert climates, and prevents secondary Malassezia colonization.",
       scientificTwist:
         "Suspended in anhydrous cold-pressed olive lipids, Pythium oospores remain stable at room temperature and activate upon contact with skin moisture—delivering both immediate barrier occlusion and sustained biological microbe control.",
       mainIngredientsSummary: "Pythium oligandrum, Olive Oil (Olea europaea), Eucalyptus Oil & Vitamin E (Tocopherol).",
@@ -1040,8 +1006,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Natural Healing, Faster Recovery.",
       marketingMessage:
         "Biological wound-healing and selective enzymatic debridement ointment powered by Pythium oligandrum, Panicum miliaceum, Petrolatum, and Silica. Actively digests necrotic slough, wound biofilms, and secondary bacteria/fungi while preserving healthy granulation tissue—proven in Dr. Fahi Asgari's feline field case to achieve visible wound and coat recovery in just 10–14 days.",
-      repHook:
-        "Show Dr. Fahi Asgari's real community cat before/after photos! Solves stubborn poorly-healing wounds, bites, and burns where antibiotics struggle to penetrate biofilms—and stays safe when animals lick.",
       scientificTwist:
         "Acts across all 4 wound-healing stages: Petrolatum maintains moist granulation bed, Silica softens & mechanically aids slough removal, Panicum calms inflammation, and Pythium enzymatically clears infectious biofilms.",
       mainIngredientsSummary: "Pythium oligandrum, Petrolatum, Panicum miliaceum & Silica.",
@@ -1096,8 +1060,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Beyond Lysine: Multimodal URI Resolution.",
       marketingMessage:
         "Multimodal feline upper respiratory paste delivering 500 mg L-Lysine per 2 ml adult dose alongside a physiologically balanced 50:1 L-Arginine buffer (10 mg), 50 mg Taurine, Vitamin E, and Pelargonium sidoides + Ginger + Cranberry. Actively relieves nasal congestion, ocular distress, and URI anorexia while protecting the obligate-carnivore feline urea cycle.",
-      repHook:
-        "Explain the 50:1 Lysine:Arginine Breakthrough! Plain single-active Lysine gels ignore that high Lysine competes with essential feline Arginine (risking hyperammonemia) and leave cats congested. Virulys resolves symptoms AND keeps cats eating in a 30 ml syringe.",
       scientificTwist:
         "The 50:1 L-Lysine to L-Arginine Ratio: Preserves cellular CAT transporter antagonism against FHV-1 replication while supplying physiological L-Arginine (10 mg/2 ml) to keep hepatic urea-cycle ammonia detoxification safe—plus Pelargonium sidoides secretomotor airway clearance.",
       mainIngredientsSummary: "L-Lysine (250 g/L), L-Arginine (50:1 ratio), Taurine (25 g/L), Pelargonium sidoides, Ginger, Cranberry.",
@@ -1152,8 +1114,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Don't Just Bind It. Calm & Heal the Feline Gut.",
       marketingMessage:
         "First-line Once-Daily (SID) 3-in-1 acute feline enteric syringe engineered around BIND·CALM·HEAL. Unites four physical toxin binders (Kaolin, Pectin, Psyllium, Microcrystalline Cellulose) with antispasmodic Boswellia, Turmeric & Ginger, plus mucosal Zinc (4,000 mg/L), Dandelion Inulin & Vitamin E. 100% compatible with concurrent oral antibiotics (zero live bacteria to be inactivated), ultra-low 1.89% fat, and zero meat or yeast allergens.",
-      repHook:
-        "The 'Stop vs. Spasm + Antibiotic Compatibility' Pitch: Unlike Probiotic-clay pastes whose live bacteria die the moment you prescribe Metronidazole or Amoxicillin, Diasolve stays 100% active alongside antibiotics, stops painful cramping with Boswellia, seals leaky mucosa with 8 mg Zinc/dose, and doses ONCE DAILY!",
       scientificTwist:
         "Resolving the 'Stop vs. Spasm' & 'Antibiotic Conflict' Paradox: Zero live bacteria (100% Metronidazole/Amoxicillin compatible), ultra-low 1.89% fat (safe in pancreatitis/triaditis), 0% porcine/poultry protein, and ONCE-DAILY convenience covering a full 7.5-day adult course in one 15 ml syringe.",
       mainIngredientsSummary: "Kaolin, Pectin, Psyllium, Cellulose, Boswellia, Turmeric, Ginger, Dandelion Inulin, Zinc.",
@@ -1208,8 +1168,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Soften, Sweep & Prevent — 100% Paraffin-Free.",
       marketingMessage:
         "100% Petrolatum- & Mineral-Oil-Free feline hairball paste powered by a 48.79% natural Soybean & Sunflower lipid + Lecithin matrix, dual peristaltic sweep fibers (Psyllium Husk + 50,000 mg/kg Microcrystalline Cellulose), 25,000 mg/kg Vitamin E, and 5,000 mg/kg Taurine in a UAE heat-shielded 50 g aluminum tube.",
-      repHook:
-        "Expose the chronic Petrolatum Trap: mineral-oil hairball gels strip fat-soluble Vitamins A, D, E, K and cause oily anal leakage, while retail malt tubes sit in supermarkets. Hairlax is vet-exclusive, lipid-nutritious, and adds 5,000 mg/kg Taurine + 25,000 mg/kg Vit E!",
       scientificTwist:
         "Dual-Action Motility + Cardio-Retinal Protection: Combines gel-forming Psyllium mucilage + insoluble Cellulose fiber to sweep trichobezoars mechanically without osmotic diarrhea—while Soybean/Sunflower oils + Vitamin E actually nourish skin/coat to shed less hair at the source.",
       mainIngredientsSummary: "Soybean & Sunflower Oils (48.79% fat), Malt, Lecithin, Psyllium, Cellulose (50 g/kg), Vit E & Taurine.",
@@ -1263,8 +1221,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Beyond Hard-to-Pill Tablets: Complete 4-in-1 Hepatoprotective & Glutathione Recovery Paste.",
       marketingMessage:
         "Complete 4-in-1 Hepatoprotective & Glutathione recovery syringe replacing bitter, hard-to-pill tablets in nauseous liver patients. Every 2 ml dose delivers 100 mg standardized Milk Thistle (Silymarin), 40 mg Artichoke for bile flow, 20 mg Turmeric, 100 mg L-Carnitine to clear hepatic fat, 50 mg Taurine, 10 mg L-Cysteine (direct intracellular Glutathione precursor), 40 IU Vitamin E, and 20 mcg Vitamin B12.",
-      repHook:
-        "Anorexic liver patients vomit or spit out enteric tablets that must be given whole on an empty stomach. One smooth 2 ml dose of PhytoAid delivers Silymarin + Artichoke + L-Carnitine + Taurine + L-Cysteine + B12 in one calibrated syringe!",
       scientificTwist:
         "Unites the 4 essential hepatic recovery pillars in a single paste: (1) Silymarin + Artichoke hepatocyte regeneration & choleresis, (2) L-Carnitine 50,000 mg/L hepatic beta-oxidation fat clearance, (3) L-Cysteine + Zn + Vit E intracellular GSH synthesis, and (4) Taurine + B12 bile-acid conjugation & metabolic recovery.",
       mainIngredientsSummary: "Milk Thistle (50 g/L), Artichoke (20 g/L), L-Carnitine (50 g/L), Taurine (25 g/L), L-Cysteine, Turmeric, Nigella, B12.",
@@ -1321,8 +1277,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Relief from Otitis Externa: \"Cleanse, Soothe, and Protect\".",
       marketingMessage:
         "Steroid- and alcohol-free biological otic solution combining Olive Oil, Sunflower Oil, Pythium oligandrum, and Tocopherol with Zea Mays Extract. Gently softens waxy cerumen and exudates without stinging inflamed canals while Pythium enzymatically eliminates Malassezia and bacterial otitis biofilms.",
-      repHook:
-        "Alcohol ear cleaners sting ulcerated ear canals and flare head-shaking; antibiotic/steroid drops risk resistance on chronic ears. Pythie Ear Cleaner dissolves wax gently in an olive/sunflower oil base while Pythium consumes otitis yeast & biofilms.",
       scientificTwist:
         "Zero-water lipid ear vehicle avoids trapping moisture inside pendulous/narrow ear canals while delivering living biological control against Malassezia pachydermatis.",
       mainIngredientsSummary: "Olive Oil (Olea europaea), Sunflower Seed Oil, Pythium oligandrum, Tocopherol with Zea Mays Extract.",
@@ -1372,8 +1326,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Bright Smiles, Fresh Breath — Biological Plaque, Tartar & Gingivitis Relief.",
       marketingMessage:
         "Brush-free biological oral care solution combining Olive Oil, Sunflower Seed Oil, Pythium oligandrum, and Vitamin E. Colonizes gingival pockets to digest odor-causing bacteria and volatile sulfur compound (VSC) biofilms—reducing halitosis, slowing plaque mineralization into tartar, and supporting healthy gums in brush-resistant dogs.",
-      repHook:
-        "Over 80% of owners fail daily toothbrushing and dread repeated anesthesia scalings. Pythie Fresh Breath degrades oral biofilms biologically right on the gumline without chemical chlorhexidine staining!",
       scientificTwist:
         "Targets Step 1 & Step 2 of periodontal pathogenesis—enzymatically disrupting bacterial dental plaque before it mineralizes into calculus and blocking VSC halitosis gases at the gum pocket.",
       mainIngredientsSummary: "Olive Oil, Pythium oligandrum, Sunflower Seed Oil & Tocopherol (Vitamin E).",
@@ -1424,8 +1376,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "The UAE's First Palatable Dermal Matrix Paste — Zero Liquid-Oil Mess.",
       marketingMessage:
         "Pioneering oral dermal reconstruction paste combining Marine Fish Oil (Omega-3 EPA/DHA) and Borage Oil (Omega-6 GLA) with Hyaluronic Acid, 750 mg/kg Biotin (B7), 5,000 mg/kg Zinc Oxide, 2,500 mg/kg Niacinamide (B3), and 25,000 mg/kg Vitamin E. Repairs epidermal lipid lamellae, hydrates atopic skin from within, and accelerates coat regrowth without fish-oil pump rejection.",
-      repHook:
-        "The Category-Exclusive UAE White Space Winner! Until now, clinics only had messy liquid fish-oil pumps (cats refuse them in food, and heat oxidizes them!) at ~AED 240 RRP. OptiDerma packs Marine Omega-3 + Borage GLA + Hyaluronic Acid + 750 mg/kg Biotin in an oxidation-proof aluminum paste at ~1/3 the cost!",
       scientificTwist:
         "Outside-In + Inside-Out Dermal Matrix: Replaces oxidized fish-oil pumps with an air-tight aluminum tube pairing anti-inflammatory EPA/DHA & GLA prostaglandins with dermal Hyaluronic Acid hydration and follicular keratinization nutrients (Biotin 750 mg/kg + Zinc 5,000 mg/kg + B3).",
       mainIngredientsSummary: "Marine Fish Oil (EPA/DHA), Borage Oil (GLA), Hyaluronic Acid, Biotin (750 mg/kg), Zinc (5 g/kg), Niacinamide (2.5 g/kg), Vit E.",
@@ -1481,8 +1431,6 @@ window.TCFAH_DEFAULT_DATA = {
       slogan: "Astragalus + Dual Prebiotic + Full Multi-Vitamin & Trace Mineral Recovery Syringe.",
       marketingMessage:
         "All-in-one immune priming and convalescent recovery paste delivering 10,000 mg/L Astragalus membranaceus polysaccharides, dual prebiotics (Inulin + Oligofructose), 5,000 mg/L Vitamin C, Vitamins A, D3, E, K3, a full 9-vitamin B-Complex, and chelated Zinc, Copper, Selenium & Manganese in a mild, artificial-flavor-free 30 ml calibrated syringe.",
-      repHook:
-        "The daily wellness & post-illness bounce-back paste for kittens, post-op patients, vaccination visits, and picky cats—replacing separate multivitamin syrups and prebiotics in one exact ml syringe.",
       scientificTwist:
         "Integrates adaptive herbal immunomodulation (Astragalus astragalosides activating macrophages & T-cells) with mucosal GALT nourishment (Inulin + Oligofructose) and full micronutrient repletion (14 vitamins + 4 trace elements).",
       mainIngredientsSummary: "Astragalus membranaceus (10 g/L), Inulin, Oligofructose, Vit C (5 g/L), A, D3, E, K3, Full B-Complex, Zn, Cu, Se, Mn.",
