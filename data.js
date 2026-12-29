@@ -135,7 +135,7 @@ window.TCFAH_DEFAULT_DATA = {
       species: "Cats & Dogs",
       clinicalGoal: "Bind enterotoxins during antibiotic therapy, relieve visceral spasm, and rebuild intestinal flora once antibiotics complete.",
       productIds: ["diasolve", "carminal-pets", "viusid-detox-pets"],
-      notes: "Diasolve contains no live bacteria so metronidazole or amoxicillin will not inactivate it; add Carminal for gastritis/emesis and follow with Viusid Detox (12 probiotic strains) for microbiome recovery."
+      notes: "Diasolve (cats) contains no live bacteria so oral antibiotics will not inactivate it; add Carminal for gastritis/emesis and follow with Viusid Detox (12 probiotic strains) for microbiome recovery."
     },
     {
       id: "canine-parvo-distemper",
@@ -159,7 +159,7 @@ window.TCFAH_DEFAULT_DATA = {
       species: "Dogs & Cats",
       clinicalGoal: "Hepatocyte stabilization (Silymarin), triglyceride clearance (L-Carnitine), and Glutathione (GSH) restoration.",
       productIds: ["phytoaid", "viusid-detox-pets", "obex-pets"],
-      notes: "PhytoAid is ideal for canine hepatopathy & biliary stasis (note veterinary monitoring/batch status for cats due to trace cinnamon). Combine with Viusid Detox for post-drug clearance."
+      notes: "PhytoAid supports hepatic function, bile flow, and vitamin B12 status under veterinary supervision. Combine with Viusid Detox for post-drug clearance."
     },
     {
       id: "urolithiasis",
@@ -1087,61 +1087,63 @@ window.TCFAH_DEFAULT_DATA = {
       dosingCalc: { type: "cat_stage_bid", kittenDose: 1, adultDose: 2, freqPerDay: 2, unit: "ml", maxDays: 15 },
       clinicalEvidence:
         "Addresses the scientific consensus limitation of lysine-only supplements (Bol & Bunnik, BMC Vet Res 2015) by pairing L-Lysine with Pelargonium sidoides, Arginine urea-cycle buffer, Taurine, and Vitamin E.",
-      clinicalSafetyNote: "Recommended pulsed duration: up to 15 days per episode per EU/Turkish complimentary feed specification (EU Reg 183/2005; Law 5996).",
+      clinicalSafetyNote: "Recommended pulsed duration: up to 15 days per episode per EU/Turkish complementary feed specification (EU Reg 183/2005; Law 5996).",
       customNotes: ""
     },
     {
-      id: "diasolve",
-      name: "Diasolve (15 ml)",
-      nameLogo: "assets/products/diasolve-logo.png",
+      id: "optiderma",
+      name: "OptiDerma (50 g)",
+      nameLogo: "assets/products/optiderma-logo.png",
       brand: "Vitasigna",
       brandKey: "vitasigna",
       binderPage: 3,
       portfolioScope: "binder",
-      sku: "VS13",
-      barcode: "8683574118016",
-      category: "Acute Feline GI · BIND·CALM·HEAL Paste",
-      systems: ["GI & Enteric"],
+      launchWave: "Wave 1 · Feb 2027",
+      sku: "VS05",
+      barcode: "8683574118092",
+      category: "Skin & Coat · Oral Barrier & Hydration Paste",
+      systems: ["Dermatology, Wound & Otitis"],
       species: ["Cats", "Dogs"],
-      form: "Calibrated 15 ml Oral Syringe",
-      packaging: "15 ml calibrated oral syringe (Carton barcode: 18683574118068)",
-      packSizeNum: 15,
-      packUnit: "ml",
+      form: "50 g Air-Tight Aluminum Tube",
+      packaging: "50 g air-tight aluminum tube (Carton barcode: 18683574118105)",
+      packSizeNum: 50,
+      packUnit: "g",
       shelfLife: "24 months",
-      storage: "Store in original packaging in a dry place below 25 °C. Protect from light and heat.",
-      image: "assets/products/diasolve.png",
+      storage: "Store in original aluminum tube below 25 °C (prevents omega-3 oxidation).",
+      image: "assets/products/optiderma.png",
       url: "https://vetsconcept.com/",
-      slogan: "Don't Just Bind It. Calm & Heal the Feline Gut.",
+      slogan: "Skin Care Goes Oral — Eaten, Not Rubbed On. Build the Barrier from Within.",
       marketingMessage:
-        "First-line Once-Daily (SID) 3-in-1 acute feline enteric syringe engineered around BIND·CALM·HEAL. Unites four physical toxin binders (Kaolin, Pectin, Psyllium, Microcrystalline Cellulose) with antispasmodic Boswellia, Turmeric & Ginger, plus mucosal Zinc (4,000 mg/L), Dandelion Inulin & Vitamin E. 100% compatible with concurrent oral antibiotics (zero live bacteria to be inactivated), ultra-low 1.89% fat, and zero meat or yeast allergens.",
+        "100% vet-clinic-exclusive oral skin and coat paste delivering 13 skin and coat nutrients across 4 clear jobs: Build the wall (Fish oil Omega-3, Borage oil GLA, Niacinamide), Hold the water (Hyaluronic acid), Grow the hair (Biotin 750 mg/kg, Zinc oxide 5,000 mg/kg, Folic acid, B1/B2/B6/B12), and Shield the cells (Vitamin E 25,000 mg/kg, Beta-carotene). Nothing to rub in or rinse off—optimal for cats of all life stages and dogs ≤10 kg.",
       scientificTwist:
-        "Resolving the 'Stop vs. Spasm' & 'Antibiotic Conflict' Paradox: Zero live bacteria (100% Metronidazole/Amoxicillin compatible), ultra-low 1.89% fat (safe in pancreatitis/triaditis), 0% porcine/poultry protein, and ONCE-DAILY convenience covering a full 7.5-day adult course in one 15 ml syringe.",
-      mainIngredientsSummary: "Kaolin, Pectin, Psyllium, Cellulose, Boswellia, Turmeric, Ginger, Dandelion Inulin, Zinc.",
+        "Lipids seal water in. Hyaluronic acid holds it: Replaces messy oil pumps with a dairy-free, artificial-flavor-free 50 g aluminum barrier tube delivering marine Omega-3 + borage GLA + Hyaluronic acid + Biotin + Zinc.",
+      mainIngredientsSummary: "Fish Oil (Omega-3), Borage Oil (GLA), Hyaluronic Acid, Biotin (750 mg/kg), Zinc Oxide (5 g/kg), Niacinamide (2.5 g/kg), Vit E & B-Complex.",
       fullComposition: [
-        { name: "Microcrystalline Cellulose (1c460i)", role: "BIND: Physical bulk stabilizer & fecal water regulator", concentration: "50,000 mg/L · 750 mg/pack · 100 mg / 2 ml dose" },
-        { name: "Kaolin + Pectin + Psyllium Husk", role: "BIND: Triple adsorbent & mucilage toxin-trapping gel", concentration: "Triple adsorbent complex" },
-        { name: "Dandelion Root Powder (Taraxacum)", role: "HEAL: Natural bifidogenic Inulin feeding recovering commensal flora", concentration: "25,000 mg/L · 375 mg/pack · 50 mg / 2 ml dose" },
-        { name: "Turmeric (Curcuma longa) + Boswellia serrata + Ginger", role: "CALM: 5-LOX & NF-κB visceral antispasmodic calming tenesmus & cramping", concentration: "Turmeric 5,000 mg/L (10 mg / 2 ml) + Boswellia + Ginger" },
-        { name: "Zinc Oxide (3b603)", role: "HEAL: Rebuilds enterocyte tight junctions & mucosal integrity", concentration: "4,000 mg/L · 60 mg/pack · 8 mg / 2 ml dose" },
-        { name: "Vitamin E (3a700)", role: "HEAL: Lipophilic enterocyte antioxidant defense", concentration: "1,000 IU/L · 15 IU/pack · 2 IU / 2 ml dose" }
+        { name: "Fish Oil (Omega-3) + Borage Oil (GLA)", role: "BUILD THE WALL: Essential fatty acid lipid matrix supporting epidermal barrier integrity", concentration: "49.61% crude fat lipid base" },
+        { name: "Hyaluronic Acid", role: "HOLD THE WATER: Skin's water-binding matrix supporting dermal hydration & elasticity", concentration: "Oral hyaluronate matrix" },
+        { name: "Vitamin E (3a700) + Beta-Carotene (3a160(a))", role: "SHIELD THE CELLS: Antioxidants protecting skin lipids & tube PUFAs from oxidation", concentration: "Vit E 25,000 mg/kg (50 mg / 4 cm) · Beta-carotene 150 mg/kg" },
+        { name: "Zinc Oxide (3b603)", role: "GROW THE HAIR: Essential cofactor for keratin synthesis, epidermal turnover & barrier repair", concentration: "5,000 mg/kg · 250 mg/tube · 10 mg / 4 cm" },
+        { name: "Niacinamide / Vitamin B3 (3a315)", role: "BUILD THE WALL: Supports ceramide synthesis & reduces transepidermal water loss (TEWL)", concentration: "2,500 mg/kg · 125 mg/tube · 5 mg / 4 cm" },
+        { name: "Biotin / Vitamin B7 (3a880)", role: "GROW THE HAIR: Supports hair shaft keratinization, coat shine & nail integrity", concentration: "750 mg/kg · 37.5 mg/tube · 1.5 mg / 4 cm" },
+        { name: "B-Complex (B1, B2, B6, B9, B12) + Cellulose (1c460)", role: "GROW THE HAIR: Follicular metabolic support & paste stability (40,000 mg/kg cellulose)", concentration: "B2 200 · B1/B6/B9 150 mg/kg · B12 2,000 mcg/kg" }
       ],
-      analyticalConstituents: "Crude Fat 1.89% (Pancreatitis/Triaditis-safe) · Crude Protein 6.81% · Crude Fibre 2.80% · Crude Ash 9.83% · Moisture 37.14%.",
+      analyticalConstituents: "Crude Fat 49.61% · Crude Protein 6.20% · Crude Fibre 5.02% · Crude Ash 2.89% · Moisture 0.93%.",
       indications: [
-        "Acute and infectious feline diarrhea/enteritis (including patients concurrently receiving Metronidazole/Amoxicillin)",
-        "Colitis, painful tenesmus, stress/dietary indiscretion diarrhea, and boarding loose stools",
-        "Feline triaditis, pancreatitis-associated diarrhea, and food-hypersensitivity IBD flares (0% meat/yeast allergens, 1.89% fat)",
-        "Mucosa repair following deworming or NSAID/giardiasis enteropathy"
+        "Supports normal skin and coat structure in cats and dogs (especially cats of all life stages and dogs ≤10 kg)",
+        "Dry, flaky skin, dull brittle coat, and seasonal shedding cycles",
+        "Epidermal barrier hydration and glossy, silky coat maintenance following dermatology clearance",
+        "Convenient oral alternative for owners rejecting capsules or liquid fish-oil pumps"
       ],
       mechanismOfAction: [
-        "BIND: Kaolin adsorbs bacterial enterotoxins and excess fluid while Pectin + Psyllium form a soothing luminal hydrogel coat.",
-        "CALM: Boswellic acids inhibit 5-LOX leukotriene spasms while Ginger & Curcumin soothe visceral smooth-muscle hypermotility.",
-        "HEAL: Elemental Zinc accelerates intestinal crypt regeneration & tight-junction sealing while Dandelion Inulin primes microbiome recovery."
+        "BUILD THE WALL: Fish oil Omega-3, Borage oil GLA, and Niacinamide support epidermal lipid barrier integrity.",
+        "HOLD THE WATER: Oral Hyaluronic acid supports dermal water-binding capacity and skin elasticity.",
+        "GROW THE HAIR & SHIELD CELLS: Biotin, Zinc oxide, B-Complex, Vitamin E, and Beta-carotene support keratinization and protect dermal lipids from oxidative stress."
       ],
-      dosingText: "ONCE DAILY (SID) for 5–7 days orally or mixed with food: Kitten: 1 ml/day (up to 15 days/syringe) | Adult Cat: 2 ml/day (7.5 days/syringe).",
-      dosingCalc: { type: "cat_stage_sid", kittenDose: 1, adultDose: 2, freqPerDay: 1, unit: "ml", maxDays: 7 },
+      dosingText: "ONCE DAILY (SID): Kitten: 2 cm (~1 g) | Adult Cat (Month 1): 4 cm (~2 g) | Adult Cat (Long-term): 2 cm (~1 g) | Dog: 4 cm (~2 g) per 5 kg body weight.",
+      dosingCalc: { type: "cat_dog_stage_sid", kittenCm: 2, catLoadingCm: 4, catMaintCm: 2, dogCmPer5Kg: 4, gramsPerCm: 0.5, unit: "cm" },
       clinicalEvidence:
-        "Engineered to close the clinical gap in once-daily compliance, triaditis fat sensitivity (1.89% fat), and antimicrobial co-prescription compatibility.",
-      clinicalSafetyNote: "100% hypoallergenic protein base (0% poultry/porcine meat meals or brewer's yeast); safe alongside all systemic antibiotics.",
+        "Validated per Vitasigna final label & TDS (dairy-free, zero artificial flavors or sweeteners; APC <10 CFU/g, yeast/mold <10 CFU/g, Salmonella absent). Ribbon estimate: 1 cm ≈ 0.5 g (50 g tube ≈ 50 maintenance days or 25 loading days in adult cats).",
+      clinicalSafetyNote: "Vitasigna Wave 1 Launch (Feb 2027). Skin & Coat complementary feed for cats and dogs; aluminum barrier tube prevents lipid oxidation below 25 °C.",
       customNotes: ""
     },
     {
@@ -1152,6 +1154,7 @@ window.TCFAH_DEFAULT_DATA = {
       brandKey: "vitasigna",
       binderPage: 3,
       portfolioScope: "binder",
+      launchWave: "Wave 1 · Feb 2027",
       sku: "VS03",
       barcode: "8683574118061",
       category: "Trichobezoar Control · GI Motility · Paraffin-Free",
@@ -1165,36 +1168,36 @@ window.TCFAH_DEFAULT_DATA = {
       storage: "Store in original aluminum tube in a dry place below 25 °C.",
       image: "assets/products/hairlax.png",
       url: "https://vetsconcept.com/",
-      slogan: "Soften, Sweep & Prevent — 100% Paraffin-Free.",
+      slogan: "Paraffin-Free Hairball Control. Soften, Sweep and Prevent.",
       marketingMessage:
-        "100% Petrolatum- & Mineral-Oil-Free feline hairball paste powered by a 48.79% natural Soybean & Sunflower lipid + Lecithin matrix, dual peristaltic sweep fibers (Psyllium Husk + 50,000 mg/kg Microcrystalline Cellulose), 25,000 mg/kg Vitamin E, and 5,000 mg/kg Taurine in a UAE heat-shielded 50 g aluminum tube.",
+        "Vet-exclusive, 100% paraffin- and petrolatum-free oral paste for hairball management in cats. Built on 4 clear pillars: Paraffin-free (vegetable oils, malt & lecithin soften and lubricate hair without mineral oil), Dual fibre (Psyllium husk + 50,000 mg/kg Cellulose), Vitamin E (25,000 mg/kg) + Taurine (5,000 mg/kg, essential in cats for bile-acid conjugation), in a 50 g aluminum tube.",
       scientificTwist:
-        "Dual-Action Motility + Cardio-Retinal Protection: Combines gel-forming Psyllium mucilage + insoluble Cellulose fiber to sweep trichobezoars mechanically without osmotic diarrhea—while Soybean/Sunflower oils + Vitamin E actually nourish skin/coat to shed less hair at the source.",
-      mainIngredientsSummary: "Soybean & Sunflower Oils (48.79% fat), Malt, Lecithin, Psyllium, Cellulose (50 g/kg), Vit E & Taurine.",
+        "Four-Pillar Paraffin-Free Design: Vegetable oils + malt + lecithin soften hair safely without depleting fat-soluble vitamins; Psyllium gel + Cellulose bulk sweep hair smoothly; Vitamin E supports skin/coat while Taurine supports feline bile-acid conjugation.",
+      mainIngredientsSummary: "Soybean & Sunflower Oils (48.79% fat), Malt, Lecithin, Psyllium Husk, Cellulose (50 g/kg), Vit E (25 g/kg) & Taurine (5 g/kg).",
       fullComposition: [
-        { name: "Soybean & Sunflower Vegetable Oils + Lecithin", role: "SOFTEN: 48.79% digestible natural lipids coat hair & skin without depleting Vitamins A/D/E/K", concentration: "48.79% natural lipid matrix" },
-        { name: "Microcrystalline Cellulose (1c460i)", role: "SWEEP: Insoluble structural fiber entrapping hair strands in feces", concentration: "50,000 mg/kg · 2,500 mg/tube · 150 mg / 5 cm (3 g)" },
-        { name: "Psyllium Husk (Plantago ovata) & Malt", role: "SWEEP: Mucilage peristaltic lubrication preventing constipation & pyloric impaction", concentration: "Soluble mucilage + malt" },
-        { name: "Vitamin E (3a700)", role: "PREVENT: Dermal antioxidant strengthening coat follicles & shielding oils from UAE heat", concentration: "25,000 mg/kg · 1,250 mg/tube · 75 mg / 5 cm (3 g)" },
-        { name: "Taurine (3a370)", role: "PREVENT: Essential feline cardiac, retinal & bile-acid amino acid", concentration: "5,000 mg/kg · 250 mg/tube · 15 mg / 5 cm (3 g)" }
+        { name: "Soybean & Sunflower Vegetable Oils + Malt + Lecithin", role: "PARAFFIN-FREE: Natural lipids soften and lubricate the hair mass without liquid paraffin or petrolatum", concentration: "48.79% natural lipid matrix" },
+        { name: "Microcrystalline Cellulose (1c460)", role: "DUAL FIBRE: Adds faecal bulk to aid smooth passage of ingested hair", concentration: "50,000 mg/kg · 2,500 mg/tube · 150 mg / 5 cm (3 g)" },
+        { name: "Psyllium Husk (Plantago ovata)", role: "DUAL FIBRE: Absorbs water and forms a gentle gel around ingested hair", concentration: "Soluble mucilage fibre" },
+        { name: "Vitamin E (3a700)", role: "SKIN & COAT: Antioxidant supporting skin and coat health while protecting lipids", concentration: "25,000 mg/kg · 1,250 mg/tube · 75 mg / 5 cm (3 g)" },
+        { name: "Taurine (3a370)", role: "ESSENTIAL FELINE SUPPORT: Essential in cats for bile-acid conjugation", concentration: "5,000 mg/kg · 250 mg/tube · 15 mg / 5 cm (3 g)" }
       ],
-      analyticalConstituents: "Crude Fat 48.79% · Crude Protein 7.53% · Crude Fibre 2.84% · Crude Ash 1.95% · Moisture 1.65% · 0% Petrolatum / Mineral Oil.",
+      analyticalConstituents: "Crude Fat 48.79% · Crude Protein 7.53% · Crude Fibre 2.84% · Crude Ash 1.95% · Moisture 1.65% · 0% Liquid Paraffin / Petrolatum.",
       indications: [
-        "Prevention and gentle passage of feline hairballs (trichobezoars) and hair-triggered retching/vomiting",
+        "Once-daily oral paste for hairball (trichobezoar) prevention and management in cats",
         "Indoor long-haired breeds (Persian, Maine Coon, Ragdoll, British Longhair) during heavy shedding",
-        "Mild hair-induced constipation and slow GI transit without causing diarrhea or anal oil leakage",
-        "Safe chronic daily use in kittens & seniors needing Vitamin A/D/E/K preservation"
+        "Mild hair-induced constipation and slow GI transit without mineral oil leakage",
+        "Vet-exclusive daily maintenance supporting fat-soluble Vitamin A/D/E/K preservation"
       ],
       mechanismOfAction: [
-        "Lecithin & digestible vegetable lipids lubricate matted hair fibers in the stomach without coating intestinal villi against vitamin absorption.",
-        "Psyllium swells safely with water to gently stimulate colonic peristalsis while Cellulose binds free hair into smooth stools.",
-        "Vitamin E & linoleic omega fatty acids improve follicle anchorage so excessive grooming shedding drops over time."
+        "Vegetable oils, malt, and lecithin soften and lubricate the ingested hair mass without paraffin or petrolatum.",
+        "Psyllium husk absorbs water to form a gel around hair while Microcrystalline cellulose adds faecal bulk for gentle passage.",
+        "Vitamin E supports skin and coat while Taurine supports essential feline bile-acid conjugation."
       ],
-      dosingText: "ONCE DAILY (SID) directly or on paw/food: Kitten (<6 mo): 1–2 cm (~0.9–1.2 g) | Adult Cat (>6 mo): 4–6 cm (~2.5–3.6 g). Double briefly during acute shedding.",
+      dosingText: "ONCE DAILY (SID) directly or mixed with food: Kitten (<6 mo): 1–2 cm | Adult Cat (>6 mo): 4–6 cm. Increase during heavy shedding.",
       dosingCalc: { type: "cat_cm_sid", kittenCm: 1.5, adultCm: 5, gramsPerCm: 0.6, freqPerDay: 1, unit: "cm" },
       clinicalEvidence:
-        "Validated per October 2026 Vitasigna Spec Sheet; aluminum barrier tube completely eliminates plastic-tube UV/oxygen lipid rancidity in <25 °C clinical inventory.",
-      clinicalSafetyNote: "100% mineral-oil- and caramel-free; note composition matches the validated Oct 2026 Spec Sheet strictly.",
+        "Supplied exclusively through veterinary clinics in a 50 g aluminium barrier tube; validated against the final Hairlax EN.pdf label (Batch 26095, Mfg 12.2026).",
+      clinicalSafetyNote: "Vitasigna Wave 1 Launch (Feb 2027). 100% paraffin- and petrolatum-free complementary feed for cats; store below 25 °C.",
       customNotes: ""
     },
     {
@@ -1205,9 +1208,10 @@ window.TCFAH_DEFAULT_DATA = {
       brandKey: "vitasigna",
       binderPage: 3,
       portfolioScope: "binder",
+      launchWave: "Wave 1 · Feb 2027",
       sku: "VS12",
       barcode: "8683574118283",
-      category: "Hepatoprotective · Glutathione & Biliary Recovery Paste",
+      category: "Hepatoprotective · Shield · Flush · Revive Liver Support",
       systems: ["Hepatic & Detox", "Metabolic, Obesity & Diabetes"],
       species: ["Dogs", "Cats"],
       form: "Calibrated 30 ml Oral Syringe",
@@ -1218,38 +1222,37 @@ window.TCFAH_DEFAULT_DATA = {
       storage: "Store in original packaging in a dry place below 25 °C.",
       image: "assets/products/phytoaid.png",
       url: "https://vetsconcept.com/",
-      slogan: "Beyond Hard-to-Pill Tablets: Complete 4-in-1 Hepatoprotective & Glutathione Recovery Paste.",
+      slogan: "Complete Liver Support Formula: From Cell Protection to Appetite.",
       marketingMessage:
-        "Complete 4-in-1 Hepatoprotective & Glutathione recovery syringe replacing bitter, hard-to-pill tablets in nauseous liver patients. Every 2 ml dose delivers 100 mg standardized Milk Thistle (Silymarin), 40 mg Artichoke for bile flow, 20 mg Turmeric, 100 mg L-Carnitine to clear hepatic fat, 50 mg Taurine, 10 mg L-Cysteine (direct intracellular Glutathione precursor), 40 IU Vitamin E, and 20 mcg Vitamin B12.",
+        "Daily nutritional support for hepatic function, bile flow, and vitamin B12 status—in one oral syringe with no pilling, with or without food. Structured around 3 synergistic liver-support pillars: SHIELD (Silymarin, L-Cysteine, Vitamin E, Zinc to support hepatocytes & glutathione synthesis), FLUSH (Artichoke, Turmeric, L-Carnitine, Taurine to support bile flow & lipid metabolism), and REVIVE (Vitamin B12 & amino acids for nutritional recovery).",
       scientificTwist:
-        "Unites the 4 essential hepatic recovery pillars in a single paste: (1) Silymarin + Artichoke hepatocyte regeneration & choleresis, (2) L-Carnitine 50,000 mg/L hepatic beta-oxidation fat clearance, (3) L-Cysteine + Zn + Vit E intracellular GSH synthesis, and (4) Taurine + B12 bile-acid conjugation & metabolic recovery.",
-      mainIngredientsSummary: "Milk Thistle (50 g/L), Artichoke (20 g/L), L-Carnitine (50 g/L), Taurine (25 g/L), L-Cysteine, Turmeric, Nigella, B12.",
+        "Three Ways to Support the Liver in One Syringe: SHIELD (hepatocytes + GSH synthesis), FLUSH (bile flow + hepatic lipid metabolism), and REVIVE (vitamin B12 + amino acids)—eliminating hard-to-pill hepatoprotective tablets.",
+      mainIngredientsSummary: "Milk Thistle (50 g/L), L-Carnitine (50 g/L), Taurine (25 g/L), Artichoke (20 g/L), Turmeric (10 g/L), L-Cysteine, Vit E & B12.",
       fullComposition: [
-        { name: "Milk Thistle (Silybum marianum, 80% silymarin)", role: "Stabilizes hepatocyte membranes, blocks toxins & stimulates protein synthesis", concentration: "50,000 mg/L · 1,500 mg/pack · 100 mg / 2 ml" },
-        { name: "L-Carnitine (3a910)", role: "Clears hepatic triglyceride accumulation via mitochondrial beta-oxidation", concentration: "50,000 mg/L · 1,500 mg/pack · 100 mg / 2 ml" },
-        { name: "Taurine (3a370)", role: "Obligate bile-acid conjugation, hepatocyte osmoregulation & antioxidation", concentration: "25,000 mg/L · 750 mg/pack · 50 mg / 2 ml" },
-        { name: "Artichoke Extract (Cynara scolymus)", role: "Potent choleretic promoting healthy bile flow & lowering cholesterol", concentration: "20,000 mg/L · 600 mg/pack · 40 mg / 2 ml" },
-        { name: "Turmeric (Curcuma longa) + Nigella sativa + Cinnamon", role: "Suppresses hepatic NF-κB inflammation & stellate-cell fibrosis", concentration: "Turmeric 10,000 mg/L (20 mg / 2 ml)" },
-        { name: "L-Cysteine (2b920) + Zinc Oxide (3b603)", role: "Rate-limiting amino precursor to regenerate intracellular Glutathione (GSH)", concentration: "L-Cys 5,000 mg/L (10 mg / 2 ml) · Zn 500 mg/L" },
-        { name: "Vitamin E (3a700) & Vitamin B12 (3a835)", role: "Anti-fibrotic membrane protection & non-regenerative anemia/appetite support", concentration: "Vit E 20,000 IU/L (40 IU / 2 ml) · B12 10 mg/L (20 µg / 2 ml)" }
+        { name: "Milk Thistle (Silybum marianum) + L-Cysteine (2b920)", role: "SHIELD: Supports hepatocytes and intracellular glutathione synthesis", concentration: "Milk Thistle 50,000 mg/L (100 mg/2 ml) · L-Cys 5,000 mg/L" },
+        { name: "Vitamin E (3a700) + Zinc Oxide (3b603)", role: "SHIELD: Antioxidant hepatocyte membrane protection & cofactor support", concentration: "Vit E 20,000 IU/L (40 IU/2 ml) · Zn 500 mg/L" },
+        { name: "Artichoke (Cynara scolymus) + Turmeric (Curcuma longa)", role: "FLUSH: Supports healthy bile flow and biliary drainage", concentration: "Artichoke 20,000 mg/L · Turmeric 10,000 mg/L" },
+        { name: "L-Carnitine (3a910) + Taurine (3a370)", role: "FLUSH: Supports lipid metabolism & obligate bile-acid conjugation", concentration: "L-Carnitine 50,000 mg/L · Taurine 25,000 mg/L" },
+        { name: "Vitamin B12 (Cyanocobalamin, 3a835) & Amino Acids", role: "REVIVE: Supplies vitamin B12 and supports nutritional recovery", concentration: "10 mg/L (20 µg / 2 ml dose)" },
+        { name: "Nigella sativa, Cinnamon & Microcrystalline Cellulose (1c460i)", role: "Aromatic botanical matrix & paste stabilizer (Xanthan gum E415 12 g/L)", concentration: "Cellulose 40,000 mg/L" }
       ],
       analyticalConstituents: "Crude Protein 9.20% · Crude Fat 6.05% · Crude Fibre 1.86% · Crude Ash 3.21% · Moisture 38.72%.",
       indications: [
-        "Canine acute/chronic hepatitis, elevated ALT/ALP/GGT, cholestasis, and drug-induced hepatotoxicity (phenobarbital/steroids/chemo)",
-        "Hepatic steatosis / lipidosis support, copper/toxin recovery & intracellular Glutathione depletion",
-        "Biliary sludging and cholestasis benefiting from Artichoke choleresis & Taurine bile-acid conjugation",
-        "Anorexic liver patients failing oral tablet compliance"
+        "Nutritional support in acute or chronic hepatobiliary cases",
+        "Sluggish bile flow and hepatic lipid metabolism support",
+        "Inappetence, alongside primary nutrition",
+        "Patients on long-term medication requiring ongoing liver support"
       ],
       mechanismOfAction: [
-        "Silymarin inhibits toxin entry at hepatocyte organic anion transporters and boosts RNA Polymerase I ribosome synthesis.",
-        "Artichoke stimulates bile salt secretion to relieve cholestatic sludging while Taurine conjugates bile acids.",
-        "L-Cysteine rapidly replenishes hepatic Glutathione (GSH) while L-Carnitine oxidizes excess intra-hepatic triglycerides."
+        "SHIELD: Silymarin (milk thistle), L-Cysteine, Vitamin E, and Zinc support hepatocytes and glutathione synthesis.",
+        "FLUSH: Artichoke, Turmeric, L-Carnitine, and Taurine support bile flow and lipid metabolism.",
+        "REVIVE: Vitamin B12 and amino acids support nutritional recovery without tablet stress."
       ],
-      dosingText: "Administer 1–2 times daily for 2–4 weeks: 0–10 kg: 1–2 ml | 10–25 kg: 2–4 ml | >25 kg: 3–6 ml.",
+      dosingText: "Administer 1–2 times daily for 2–4 weeks, by mouth or in food: 0–10 kg: 1–2 ml | 10–25 kg: 2–4 ml | >25 kg: 3–6 ml.",
       dosingCalc: { type: "phyto_weight", freqPerDay: 2, unit: "ml" },
       clinicalEvidence:
-        "Replaces separate hepatoprotective tablets, choleretic herbs, and carnitine/taurine supplements with one concentrated, calibrated 30 ml oral syringe.",
-      clinicalSafetyNote: "CLINICAL VETERINARY NOTE (Drive Diligence Gate): Current base spec contains trace Cinnamomum zeylanicum (aromatic level); use under direct veterinary supervision for dogs first, or confirm Cinnamon-Free Custom Batch for intensive feline hepatic lipidosis courses.",
+        "Validated against the final PhytoAid EN.pdf label (Batch 27002, Mfg 01.2027) and replaces separate hepatoprotective tablets with one 30 ml oral syringe.",
+      clinicalSafetyNote: "Vitasigna Wave 1 Launch (Feb 2027). Complementary feed for cats and dogs; use under veterinary supervision. Contains aromatic-level Cinnamomum zeylanicum and Nigella sativa—assess clinically for sensitive feline courses.",
       customNotes: ""
     },
 
@@ -1353,58 +1356,58 @@ window.TCFAH_DEFAULT_DATA = {
       customNotes: ""
     },
     {
-      id: "optiderma",
-      name: "OptiDerma (50 g)",
-      nameLogo: "assets/products/optiderma-logo.png",
+      id: "diasolve",
+      name: "Diasolve (15 ml)",
+      nameLogo: "assets/products/diasolve-logo.png",
       brand: "Vitasigna",
       brandKey: "vitasigna",
       binderPage: null,
       portfolioScope: "extended",
-      sku: "VS05",
-      barcode: "8683574118092",
-      category: "Dermatology · Dermal Barrier & Coat Matrix Paste",
-      systems: ["Dermatology, Wound & Otitis"],
-      species: ["Cats", "Dogs"],
-      form: "50 g Air-Tight Aluminum Tube",
-      packaging: "50 g air-tight aluminum tube (Carton barcode: 18683574118105)",
-      packSizeNum: 50,
-      packUnit: "g",
+      launchWave: "Wave 2 · Mar 2027",
+      sku: "VS13",
+      barcode: "8683574118016",
+      category: "Acute Feline GI · BIND·CALM·HEAL Paste",
+      systems: ["GI & Enteric"],
+      species: ["Cats"],
+      form: "Calibrated 15 ml Oral Syringe",
+      packaging: "15 ml calibrated oral syringe (Carton barcode: 18683574118068)",
+      packSizeNum: 15,
+      packUnit: "ml",
       shelfLife: "24 months",
-      storage: "Store in original aluminum tube below 25 °C (prevents omega-3 oxidation).",
-      image: "assets/products/optiderma.png",
+      storage: "Store in original packaging in a dry place below 25 °C. Protect from light and heat.",
+      image: "assets/products/diasolve.png",
       url: "https://vetsconcept.com/",
-      slogan: "The UAE's First Palatable Dermal Matrix Paste — Zero Liquid-Oil Mess.",
+      slogan: "Don't Just Bind It. Calm & Heal the Feline Gut.",
       marketingMessage:
-        "Pioneering oral dermal reconstruction paste combining Marine Fish Oil (Omega-3 EPA/DHA) and Borage Oil (Omega-6 GLA) with Hyaluronic Acid, 750 mg/kg Biotin (B7), 5,000 mg/kg Zinc Oxide, 2,500 mg/kg Niacinamide (B3), and 25,000 mg/kg Vitamin E. Repairs epidermal lipid lamellae, hydrates atopic skin from within, and accelerates coat regrowth without fish-oil pump rejection.",
+        "Once-daily complementary feed for cats with loose stool, built around triple-action intestinal support: BIND (Kaolin 5–7%, Pectin 0.5–0.8%, Psyllium & Cellulose 50,000 mg/L to support faecal consistency), CALM (Boswellia, Turmeric 5,000 mg/L & Ginger for a normal inflammatory response), and HEAL (Zinc 4,000 mg/L & Vitamin E for mucosal integrity plus prebiotic inulin from Dandelion root 25,000 mg/L). Non-probiotic formula (no live bacteria for antibiotics to inactivate) and low-fat (1.89%).",
       scientificTwist:
-        "Outside-In + Inside-Out Dermal Matrix: Replaces oxidized fish-oil pumps with an air-tight aluminum tube pairing anti-inflammatory EPA/DHA & GLA prostaglandins with dermal Hyaluronic Acid hydration and follicular keratinization nutrients (Biotin 750 mg/kg + Zinc 5,000 mg/kg + B3).",
-      mainIngredientsSummary: "Marine Fish Oil (EPA/DHA), Borage Oil (GLA), Hyaluronic Acid, Biotin (750 mg/kg), Zinc (5 g/kg), Niacinamide (2.5 g/kg), Vit E.",
+        "Once-Daily, Antibiotic-Compatible & Low-Fat: Zero live bacteria (antibiotics cannot inactivate it), ultra-low 1.89% crude fat for sensitive digestion, and a single 15 ml syringe covers a complete 5–7 day adult feline course.",
+      mainIngredientsSummary: "Kaolin (5–7%), Pectin (0.5–0.8%), Psyllium, Cellulose (50 g/L), Boswellia, Turmeric (5 g/L), Ginger, Dandelion Root (25 g/L), Zinc (4 g/L).",
       fullComposition: [
-        { name: "Marine Fish Oil (EPA/DHA) + Borage Oil (GLA)", role: "Shifts cutaneous eicosanoids from pruritic LTB4 to anti-inflammatory PGE1/PG3", concentration: "49.61% natural lipid matrix" },
-        { name: "Hyaluronic Acid", role: "Restores dermal matrix water-binding capacity & barrier elasticity", concentration: "Hyaluronate matrix" },
-        { name: "Vitamin E (3a700)", role: "Protects skin lipids & tube omega-3s from oxidative stress", concentration: "25,000 mg/kg · 1,250 mg/tube · 62.5 mg / 4 cm" },
-        { name: "Zinc Oxide (3b603)", role: "Essential cofactor for epidermal proliferation, wound healing & zinc-responsive dermatosis", concentration: "5,000 mg/kg · 250 mg/tube · 12.5 mg / 4 cm" },
-        { name: "Niacinamide / Vitamin B3 (3a315)", role: "Upregulates endogenous skin ceramide synthesis & reduces TEWL", concentration: "2,500 mg/kg · 125 mg/tube · 6.25 mg / 4 cm" },
-        { name: "Biotin / Vitamin B7 (3a880)", role: "High-potency keratinocyte differentiation & rapid alopecia regrowth", concentration: "750 mg/kg · 37.5 mg/tube · 1.88 mg / 4 cm" },
-        { name: "B-Complex (B1, B2, B6, B9, B12) + Beta-Carotene", role: "Complete metabolic support for follicular turn-over", concentration: "B2 200 · B1/B6/B9 150 · B12 2 mg/kg" }
+        { name: "Microcrystalline Cellulose (1c460i)", role: "BIND: Physical bulk stabilizer supporting faecal consistency", concentration: "50,000 mg/L · 750 mg/pack · 100 mg / 2 ml dose" },
+        { name: "Kaolin (5–7%) + Pectin (0.5–0.8%) + Psyllium Husk", role: "BIND: Adsorbent & mucilage complex supporting faecal consistency", concentration: "Kaolin 5–7% · Pectin 0.5–0.8% + Psyllium" },
+        { name: "Dandelion Root Extract (Taraxacum officinale)", role: "HEAL: Natural prebiotic inulin supporting recovering commensal flora", concentration: "25,000 mg/L · 375 mg/pack · 50 mg / 2 ml dose" },
+        { name: "Turmeric (Curcuma longa) + Boswellia serrata + Ginger", role: "CALM: Supports a normal inflammatory response in the intestine", concentration: "Turmeric 5,000 mg/L (10 mg / 2 ml) + Boswellia + Ginger" },
+        { name: "Zinc Oxide (3b603)", role: "HEAL: Supports mucosal integrity & normal enterocyte barrier function", concentration: "4,000 mg/L · 60 mg/pack · 8 mg / 2 ml dose" },
+        { name: "Vitamin E (3a700)", role: "HEAL: Lipophilic enterocyte antioxidant defense", concentration: "1,000 IU/L · 15 IU/pack · 2 IU / 2 ml dose" }
       ],
-      analyticalConstituents: "Crude Fat 49.61% · Crude Protein 6.20% · Crude Fibre 5.02% · Crude Ash 2.89% · Moisture 0.93%.",
+      analyticalConstituents: "Crude Fat 1.89% (Low-fat) · Crude Protein 6.81% · Crude Fibre 2.80% · Crude Ash 9.83% · Moisture 37.14%.",
       indications: [
-        "Atopic dermatitis, allergic pruritus, miliary dermatitis, and dry flaky UAE climate skin",
-        "Alopecia & coat-regrowth recovery following ringworm (Ecosin®), pyoderma, or parasitic mange",
-        "Excessive seasonal shedding, dull brittle fur, and Zinc- or Biotin-responsive dermatoses",
-        "Owners refusing liquid fish-oil pumps or capsule puncturing"
+        "Once-daily nutritional support for cats with loose stool (5–7 days, one syringe per course)",
+        "Co-administration alongside oral antibiotics (non-probiotic formula — no live bacteria to inactivate)",
+        "Sensitive digestion benefiting from a low-fat (1.89%) oral paste",
+        "Stress, boarding, or dietary-change digestive upset in kittens and adult cats"
       ],
       mechanismOfAction: [
-        "Marine EPA/DHA + Borage GLA downregulate cutaneous inflammatory cytokines and pruritic leukotrienes.",
-        "Niacinamide & Lecithin stimulate intercellular ceramide assembly while Hyaluronic Acid locks in dermal moisture.",
-        "High-dose Biotin (750 mg/kg) + Zinc (5,000 mg/kg) accelerate hair follicle anagen entry and tough keratin shaft formation."
+        "BIND: Adsorbent kaolin (5–7%) with pectin (0.5–0.8%), psyllium, and cellulose fibre supports faecal consistency.",
+        "CALM: Boswellia, turmeric, and ginger support a normal inflammatory response in the intestine.",
+        "HEAL: Zinc and vitamin E support mucosal integrity alongside prebiotic inulin from dandelion root."
       ],
-      dosingText: "ONCE DAILY (SID): Kitten: 2 cm | Adult Cat (Month 1 Loading): 4 cm | Adult Cat (Maintenance): 2 cm | Dog: 4 cm per 5 kg body weight.",
-      dosingCalc: { type: "cat_dog_stage_sid", kittenCm: 2, catLoadingCm: 4, catMaintCm: 2, dogCmPer5Kg: 4, gramsPerCm: 0.625, unit: "cm" },
+      dosingText: "ONCE DAILY (SID) for 5–7 days orally or mixed with food: Kitten: 1 ml/day | Adult Cat: 2 ml/day (one syringe per course).",
+      dosingCalc: { type: "cat_stage_sid", kittenDose: 1, adultDose: 2, freqPerDay: 1, unit: "ml", maxDays: 7 },
       clinicalEvidence:
-        "Designed as a superior compliance & affordability breakthrough versus liquid pump omega-3s (saving clinics ~65% while adding Hyaluronic Acid, Biotin & Zinc).",
-      clinicalSafetyNote: "Vitasigna Wave 2 Launch SKU; aluminum barrier tube prevents omega-3 peroxide rancidity below 25 °C.",
+        "Validated against the final Diasolve EN.pdf label (Batch 27001, Mfg 01.2027) and Vitasigna A5 clinical flyer (vetsconcept.com).",
+      clinicalSafetyNote: "Vitasigna Wave 2 Launch (Mar 2027). Complementary feed for cats; non-probiotic formula safe alongside oral antibiotics.",
       customNotes: ""
     },
     {
@@ -1415,9 +1418,10 @@ window.TCFAH_DEFAULT_DATA = {
       brandKey: "vitasigna",
       binderPage: null,
       portfolioScope: "extended",
+      launchWave: "Wave 2 · Mar 2027",
       sku: "VS04",
       barcode: "8683574118030",
-      category: "Immunity · Astragalus + Synbiotic + Multivitamin Paste",
+      category: "Multi-Action Feline Immune-Nutrition · 1-18-2-1 Formula",
       systems: ["Immunity & Antiviral", "GI & Enteric"],
       species: ["Cats"],
       form: "Calibrated 30 ml Oral Syringe",
@@ -1428,37 +1432,36 @@ window.TCFAH_DEFAULT_DATA = {
       storage: "Store in original packaging in a dry place below 25 °C. Protect from light & heat.",
       image: "assets/products/multimune.png",
       url: "https://vetsconcept.com/",
-      slogan: "Astragalus + Dual Prebiotic + Full Multi-Vitamin & Trace Mineral Recovery Syringe.",
+      slogan: "Over the Mune. — Golden Root In. Happy Cat Out.",
       marketingMessage:
-        "All-in-one immune priming and convalescent recovery paste delivering 10,000 mg/L Astragalus membranaceus polysaccharides, dual prebiotics (Inulin + Oligofructose), 5,000 mg/L Vitamin C, Vitamins A, D3, E, K3, a full 9-vitamin B-Complex, and chelated Zinc, Copper, Selenium & Manganese in a mild, artificial-flavor-free 30 ml calibrated syringe.",
+        "Multi-action immune-nutrition for cats, led by Astragalus root, in one lean 2 ml daily dose (3.44% fat). Built on the 1-18-2-1 Formula: 1 botanical root (Astragalus membranaceus, 20 mg / 2 ml), 18 micronutrients (Vitamin C, Zinc, Selenium, Vitamins A, D3, E, K3, Beta-Carotene, B1–B12, Folic acid, Copper & Manganese), 2 prebiotics (Inulin + Oligofructose), and 1 daily dose—supporting natural defences, normal appetite and metabolism during convalescence, and gut balance.",
       scientificTwist:
-        "Integrates adaptive herbal immunomodulation (Astragalus astragalosides activating macrophages & T-cells) with mucosal GALT nourishment (Inulin + Oligofructose) and full micronutrient repletion (14 vitamins + 4 trace elements).",
-      mainIngredientsSummary: "Astragalus membranaceus (10 g/L), Inulin, Oligofructose, Vit C (5 g/L), A, D3, E, K3, Full B-Complex, Zn, Cu, Se, Mn.",
+        "When a cat's needs rise, its intake falls. MultiMune follows DEFEND · RECOVER · BALANCE in one lean 3.44% fat syringe (~0.07 g fat/dose)—pairing Astragalus root (polysaccharides, saponins, flavonoids) with 18 micronutrients and Inulin + FOS prebiotics.",
+      mainIngredientsSummary: "Astragalus Root (10 g/L · 20 mg/dose), 18 Micronutrients (Vit C, Zn, Se, A, D3, E, K3, B-Complex, Cu, Mn), Inulin & FOS.",
       fullComposition: [
-        { name: "Astragalus membranaceus Extract", role: "Polysaccharide immunostimulant enhancing phagocytosis, NK cells & vaccine titers", concentration: "10,000 mg/L · 300 mg/pack · 20 mg / 2 ml" },
-        { name: "Inulin + Oligofructose", role: "Dual prebiotic substrate strengthening GALT gut-immune barrier (70% of immunity)", concentration: "Synbiotic base" },
-        { name: "Vitamin C (3a300) + Vitamin E + Beta-Carotene", role: "Antioxidant leukocyte protection during infection & stress", concentration: "Vit C 5,000 mg/L (10 mg/2 ml) · Vit E 1,000 IU/L" },
-        { name: "Vitamins A (350k IU/L), D3 (5k IU/L) & K3 (2.5 mg/L)", role: "Mucosal epithelial integrity, calcium immunity & coagulation support", concentration: "Fat-soluble triad" },
-        { name: "Full B-Complex (B1, B2, B3 2,000mg, B5 750mg, B6, B7, B9, B12)", role: "Energy metabolism, convalescent appetite recovery & erythrocyte synthesis", concentration: "8-vitamin energy matrix" },
-        { name: "Zinc (1,000 mg/L), Mn (50 mg), Cu (25 mg), Se (0.75 mg)", role: "Essential metalloenzyme cofactors for SOD antioxidant & antibody production", concentration: "4 trace elements" }
+        { name: "Astragalus membranaceus (Golden Root)", role: "DEFEND: With Astragalus root (polysaccharides, saponins & flavonoids), supports natural defences", concentration: "10,000 mg/L · 300 mg/pack · 20 mg / 2 ml" },
+        { name: "Inulin + Oligofructose (FOS)", role: "BALANCE: Two prebiotics feeding the gut microbiota", concentration: "Dual prebiotic matrix" },
+        { name: "Vitamin C (3a300), E (3a700), A (3a672a) & Beta-Carotene", role: "DEFEND: Antioxidant micronutrient team supporting natural defences", concentration: "Vit C 5,000 mg/L (10 mg/2 ml) · Vit E 1,000 IU/L · Vit A 350k IU/L" },
+        { name: "B-Complex (B1, B2, B3, B5, B6, B7, B9, B12), D3 & K3", role: "RECOVER: Supports normal appetite and metabolism during convalescence", concentration: "B3 2,000 · B5 750 · B1/B2 250 · B6/B9 150 mg/L" },
+        { name: "Zinc (3b605), Mn (3b503), Cu (3b405) & Selenium (3b801)", role: "DEFEND & RECOVER: Essential trace element cofactors for antioxidant & cellular functions", concentration: "Zn 1,000 mg/L (~0.73 mg elem./2 ml) · Mn 50 · Cu 25 · Se 0.75 mg/L" }
       ],
-      analyticalConstituents: "Crude Protein 6.54% · Crude Fat 3.44% · Crude Fibre 3.23% · Crude Ash 38.30% · Zero artificial flavorings.",
+      analyticalConstituents: "Crude Protein 6.54% · Crude Fat 3.44% (Lean formula) · Crude Fibre 3.23% · Crude Ash 2.86% · Moisture 38.3%.",
       indications: [
-        "Kitten growth spurts, weaning stress, and pre-/post-vaccination immune response optimization",
-        "Convalescence after surgery, infectious diseases, parasitism, or prolonged anorexia",
-        "Chronic immunodeficiency support & geriatric micronutrient replenishment",
-        "Stressful transitions (adoption, relocation, boarding)"
+        "Growth: kittens through the vaccination series and early development (1–2 ml once daily)",
+        "Immune challenge & stress: boarding, travel, new home, multi-cat households, and senior cats",
+        "Recovery: after illness, surgery or hospitalisation, and during/after antibiotics",
+        "Reduced intake: cats eating less than they need, used alongside a complete diet"
       ],
       mechanismOfAction: [
-        "Astragalus saponins & polysaccharides upregulate T-lymphocyte activation and mucosal secretory IgA.",
-        "Inulin and Oligofructose nourish beneficial colonic flora to strengthen gut-associated lymphoid tissue (GALT).",
-        "Complete spectrum of fat/water-soluble vitamins and Selenium/Zinc corrects subclinical deficiencies immediately."
+        "DEFEND: Astragalus root with vitamin C, zinc, selenium, vitamins A & E, and beta-carotene supports natural defences.",
+        "RECOVER: B1–B12, folic acid, copper, zinc, and K3 support normal appetite and metabolism during convalescence.",
+        "BALANCE: Inulin and oligofructose (FOS) feed the gut microbiota."
       ],
-      dosingText: "ONCE DAILY (SID) directly or mixed with food: Kitten: 1–2 ml/day | Adult Cat: 2 ml/day.",
-      dosingCalc: { type: "cat_stage_sid", kittenDose: 1.5, adultDose: 2, freqPerDay: 1, unit: "ml", maxDays: 30 },
+      dosingText: "ONCE DAILY (SID) by mouth or mixed with food: Kitten: 1–2 ml/day | Adult Cat: 2 ml/day (one 30 ml syringe = 15 adult days).",
+      dosingCalc: { type: "cat_stage_sid", kittenDose: 1.5, adultDose: 2, freqPerDay: 1, unit: "ml", maxDays: 15 },
       clinicalEvidence:
-        "Validated per Vitasigna TDS26095 (EU Reg EC 183/2005 compliant) with strict microbiological quality (<10 CFU/g yeast/mold, Salmonella absent).",
-      clinicalSafetyNote: "Neutral, mild flavor profile designed for long-term daily acceptance without taste fatigue.",
+        "Validated per Vitasigna final label MultiMune EN.pdf (Batch 26085, Mfg 11.2026) and TDS26095. Crude fat 3.44% (~0.07 g/dose).",
+      clinicalSafetyNote: "Vitasigna Wave 2 Launch (Mar 2027). Complementary feed for cats; use alongside a complete diet (contains no taurine; not a calorie replacement).",
       customNotes: ""
     }
   ]

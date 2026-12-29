@@ -199,15 +199,7 @@
       }
 
       case "cat_stage_sid": {
-        var doseCatS;
-        if (stage === "kitten") {
-          doseCatS = Number(calc.kittenDose) || 1;
-        } else if (stage === "dog_adult" && product.id === "diasolve") {
-          doseCatS = w <= 10 ? 2 : w <= 25 ? 3 : 5;
-          clinicalNote = (clinicalNote ? clinicalNote + " " : "") + "Dog dosing scaled by weight band (Diasolve 1–5 ml SID).";
-        } else {
-          doseCatS = Number(calc.adultDose) || 2;
-        }
+        var doseCatS = stage === "kitten" ? (Number(calc.kittenDose) || 1) : (Number(calc.adultDose) || 2);
         singleDoseText = doseCatS + " ml";
         freqLabel = "Once daily (SID" + (calc.maxDays ? ", " + calc.maxDays + "d course" : "") + ") · Oral paste";
         dailyConsumption = doseCatS;
@@ -237,13 +229,13 @@
           optiNote = "Kitten maintenance/loading dose.";
         } else if (stage === "cat_adult") {
           optiCm = Number(calc.catLoadingCm) || 4;
-          optiNote = "4 cm/day Month 1 loading (2 cm/day maintenance = ~40 days/tube).";
+          optiNote = "4 cm/day (~2 g) Month 1 loading (~25 days/tube); 2 cm/day (~1 g) maintenance (~50 days/tube).";
         } else {
           var per5 = Number(calc.dogCmPer5Kg) || 4;
           optiCm = Math.max(1.5, roundStep((w / 5) * per5, 0.5));
           optiNote = "Dog label: 4 cm per 5 kg BW SID.";
         }
-        var optiGrams = Number((optiCm * (Number(calc.gramsPerCm) || 0.625)).toFixed(2));
+        var optiGrams = Number((optiCm * (Number(calc.gramsPerCm) || 0.5)).toFixed(2));
         singleDoseText = optiCm + " cm (~" + optiGrams + " g)";
         freqLabel = "Once daily (SID) · Oral paste";
         dailyConsumption = optiGrams;
@@ -271,7 +263,7 @@
         unitForPack = "ml";
         var catGate =
           stage === "cat_adult" || stage === "kitten"
-            ? " ⚠ Feline protocol requires veterinary assessment & final batch check (trace cinnamon)."
+            ? " Use under veterinary supervision (1–2× daily for 2–4 weeks)."
             : "";
         clinicalNote = (bandLabel + "." + catGate + (clinicalNote ? " " + clinicalNote : "")).trim();
         break;
@@ -569,9 +561,12 @@
 
     grid.innerHTML = filtered.map(function (p) {
       var isInRx = state.rxIds.indexOf(p.id) !== -1;
-      var scopeBadge = p.portfolioScope === "binder" && p.binderPage
+      var waveBadge = p.launchWave
+        ? '<span class="wave-badge ' + (p.launchWave.indexOf("Wave 1") === 0 ? "wave-1" : "wave-2") + '">' + escapeHtml(p.launchWave) + '</span>'
+        : "";
+      var scopeBadge = waveBadge || (p.portfolioScope === "binder" && p.binderPage
         ? '<span class="scope-badge binder">Binder Pg ' + escapeHtml(p.binderPage) + '</span>'
-        : '<span class="scope-badge">Extended Line</span>';
+        : '<span class="scope-badge">Extended Line</span>');
 
       var speciesHtml = (p.species || []).map(function (sp) {
         return '<span class="species-pill">' + escapeHtml(getSpeciesEmoji(sp)) + '</span>';
@@ -629,10 +624,14 @@
 
   function renderBinderMiniCard(p, vertical) {
     var pid = escapeHtml(p.id);
+    var waveTag = p.launchWave
+      ? '<span class="wave-badge ' + (p.launchWave.indexOf("Wave 1") === 0 ? "wave-1" : "wave-2") + '" style="margin-bottom:4px;">' + escapeHtml(p.launchWave) + '</span>'
+      : "";
     return (
       '<div class="binder-mini-card' + (vertical ? ' vertical' : '') + '" onclick="openProductModal(\'' + pid + '\')" role="button" tabindex="0">' +
         '<img src="' + escapeHtml(safeImageSrc(p.image)) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.src=\'assets/brand/tcfa-logo.png\'" />' +
         '<div class="binder-mini-info">' +
+          waveTag +
           '<h4>' + renderProductTitleHtml(p, "binder") + '</h4>' +
           '<div class="binder-mini-slogan">' + escapeHtml(p.slogan) + '</div>' +
           '<div class="binder-mini-meta">' +
@@ -1371,6 +1370,7 @@
           '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">' +
             '<span class="partner-badge partner-' + escapeHtml(p.brandKey) + '">' + escapeHtml(p.brand) + '</span>' +
             (p.binderPage ? '<span class="scope-badge binder">2027 Binder · Page ' + escapeHtml(p.binderPage) + '</span>' : '<span class="scope-badge">Extended Specialty Line</span>') +
+            (p.launchWave ? '<span class="wave-badge ' + (p.launchWave.indexOf("Wave 1") === 0 ? "wave-1" : "wave-2") + '">' + escapeHtml(p.launchWave) + '</span>' : '') +
           '</div>' +
           '<h2 style="margin:4px 0 6px;color:#0C2340;font-size:1.65rem;">' + renderProductTitleHtml(p, "modal") + '</h2>' +
           '<div class="card-slogan" style="font-size:0.95rem;">“' + escapeHtml(p.slogan) + '”</div>' +
